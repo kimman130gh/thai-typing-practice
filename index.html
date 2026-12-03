@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ฝึกพิมพ์สัมผัสภาษาไทย — แป้นพิมพ์เกษมณี (โรงเรียนแม่ต๋ำตาดควันวิทยาคม)</title>
+  <title>ฝึกพิมพ์สัมผัสภาษาไทย &amp; โปรแกรมประมวลผลคำ — โรงเรียนแม่ต๋ำตาดควันวิทยาคม</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -14,8 +14,8 @@
       --red: #dc2626;
       --amber: #d97706;
       --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
+      --muted: #475569;
+      --border: #cbd5e1;
       /* Finger zone colors */
       --f-lp: #fecaca; --f-lp-b: #ef4444; /* ก้อยซ้าย */
       --f-lr: #fed7aa; --f-lr-b: #f97316; /* นางซ้าย */
@@ -31,6 +31,7 @@
     body {
       margin: 0;
       font-family: 'Sarabun', 'TH SarabunPSK', 'Segoe UI', Tahoma, sans-serif;
+      font-size: 16px;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -38,114 +39,226 @@
     header {
       background: linear-gradient(135deg, #0f2a55 0%, #1d4ed8 100%);
       color: #fff;
-      padding: 14px 20px;
-      box-shadow: 0 4px 16px rgba(15, 42, 85, 0.2);
+      padding: 18px 22px;
+      box-shadow: 0 4px 18px rgba(15, 42, 85, 0.22);
     }
     .header-inner {
-      max-width: 1060px;
+      max-width: 1120px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
     }
-    .brand h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: 0.2px; }
-    .brand p { margin: 2px 0 0; font-size: 13px; color: #dbeafe; }
-    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .controls input[type="text"] {
-      padding: 6px 10px;
-      border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.3);
-      background: rgba(255,255,255,0.14);
-      color: #fff;
-      font-size: 13px;
-      width: 170px;
-      outline: none;
-    }
-    .controls input::placeholder { color: #bfdbfe; }
+    .brand h1 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: 0.2px; line-height: 1.25; }
+    .brand p { margin: 4px 0 0; font-size: 16px; color: #dbeafe; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     .btn {
       border: none;
-      border-radius: 10px;
-      padding: 8px 14px;
-      font-size: 13px;
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-size: 16px;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
       transition: transform 0.1s, opacity 0.15s, background 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
     }
     .btn:active { transform: scale(0.97); }
-    .btn-ghost { background: rgba(255,255,255,0.16); color: #fff; }
-    .btn-ghost:hover { background: rgba(255,255,255,0.26); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-ghost { background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+    .btn-ghost:hover { background: rgba(255,255,255,0.28); }
+    .btn-teacher { background: #f59e0b; color: #0f172a; }
+    .btn-teacher:hover { background: #d97706; color: #fff; }
     .btn-primary { background: var(--blue); color: #fff; }
     .btn-primary:hover { background: #1d4ed8; }
     .btn-green { background: var(--green); color: #fff; }
     .btn-green:hover { background: #15803d; }
-    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
-    .btn-outline:hover { background: #f8fafc; }
+    .btn-danger { background: var(--red); color: #fff; }
+    .btn-danger:hover { background: #b91c1c; }
+    .btn-outline { background: #fff; color: var(--text); border: 2px solid var(--border); }
+    .btn-outline:hover { background: #f8fafc; border-color: #94a3b8; }
+    .btn-sm { padding: 7px 12px; font-size: 14px; border-radius: 9px; }
 
     main {
-      max-width: 1060px;
-      margin: 18px auto 36px;
-      padding: 0 16px;
+      max-width: 1120px;
+      margin: 20px auto 40px;
+      padding: 0 18px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
     }
+
+    /* Student Identity Bar */
+    .student-bar {
+      background: #fff;
+      border: 2px solid #bfdbfe;
+      border-radius: 18px;
+      padding: 16px 20px;
+      box-shadow: 0 3px 12px rgba(37, 99, 235, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .student-bar.highlight-err {
+      border-color: var(--red);
+      box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.16);
+    }
+    .student-bar-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .student-bar-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .storage-pill {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1e40af;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .student-fields {
+      display: grid;
+      grid-template-columns: 180px 1fr 140px 140px;
+      gap: 12px;
+      align-items: end;
+    }
+    @media (max-width: 820px) {
+      .student-fields { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 520px) {
+      .student-fields { grid-template-columns: 1fr; }
+    }
+    .field-group { display: flex; flex-direction: column; gap: 5px; }
+    .field-group label {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .field-input, .field-select {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 2px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 17px;
+      color: var(--text);
+      background: #f8fafc;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .field-input:focus, .field-select:focus {
+      border-color: var(--blue);
+      background: #fff;
+    }
+
+    /* Mode Tabs */
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #fff;
+      border: 2px solid var(--border);
+      padding: 10px;
+      border-radius: 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .mode-tab {
+      flex: 1;
+      min-width: 240px;
+      border: 2px solid transparent;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      background: #f8fafc;
+      color: var(--navy);
+      transition: all 0.15s;
+      line-height: 1.35;
+    }
+    .mode-tab:hover { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
+    .mode-tab.active {
+      background: linear-gradient(135deg, #0f2a55, #1d4ed8);
+      color: #fff;
+      border-color: #1d4ed8;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.28);
+    }
+    .view-panel { display: none; flex-direction: column; gap: 16px; }
+    .view-panel.active { display: flex; }
 
     /* Lesson pills */
     .lesson-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 820px) {
+      .lesson-bar { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 540px) {
+      .lesson-bar { grid-template-columns: 1fr; }
     }
     .lesson-pill {
       background: #fff;
       border: 2px solid var(--border);
-      border-radius: 14px;
-      padding: 8px 14px;
+      border-radius: 16px;
+      padding: 12px 16px;
       cursor: pointer;
       text-align: left;
       transition: all 0.15s;
       font-family: inherit;
     }
-    .lesson-pill:hover { border-color: #93c5fd; }
+    .lesson-pill:hover { border-color: #60a5fa; background: #f8fafc; }
     .lesson-pill.active {
       border-color: var(--blue);
       background: #eff6ff;
-      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.15);
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.16);
     }
-    .lesson-pill .lp-title { font-size: 13px; font-weight: 800; color: var(--navy); }
-    .lesson-pill .lp-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .lesson-pill .lp-stars { font-size: 11px; color: #f59e0b; font-weight: 700; }
+    .lesson-pill .lp-title { font-size: 17px; font-weight: 800; color: var(--navy); line-height: 1.3; }
+    .lesson-pill .lp-sub { font-size: 14px; color: var(--muted); margin-top: 3px; }
+    .lesson-pill .lp-stars { font-size: 14px; color: #d97706; font-weight: 700; margin-top: 4px; }
 
     /* Stats strip */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
+      gap: 12px;
     }
-    @media (max-width: 680px) {
+    @media (max-width: 720px) {
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
     }
     .stat-card {
       background: var(--card);
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       border-radius: 16px;
-      padding: 12px 16px;
+      padding: 14px 18px;
       display: flex;
       flex-direction: column;
     }
-    .stat-label { font-size: 12px; color: var(--muted); font-weight: 600; }
-    .stat-val { font-size: 26px; font-weight: 800; color: var(--navy); line-height: 1.2; margin-top: 2px; }
-    .stat-unit { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .stat-label { font-size: 15px; color: var(--muted); font-weight: 700; }
+    .stat-val { font-size: 30px; font-weight: 800; color: var(--navy); line-height: 1.2; margin-top: 4px; }
+    .stat-unit { font-size: 15px; font-weight: 700; color: var(--muted); }
 
     /* Typing Stage */
     .stage-card {
       background: var(--card);
       border: 2px solid var(--border);
       border-radius: 20px;
-      padding: 18px 22px;
+      padding: 20px 24px;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
       position: relative;
     }
@@ -156,23 +269,23 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
     .finger-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
+      padding: 8px 16px;
       border-radius: 999px;
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 17px;
+      font-weight: 800;
       background: #eff6ff;
       color: #1e40af;
-      border: 1px solid #bfdbfe;
+      border: 2px solid #bfdbfe;
     }
     .progress-track {
       width: 100%;
-      height: 8px;
+      height: 10px;
       background: #e2e8f0;
       border-radius: 999px;
       overflow: hidden;
@@ -185,14 +298,14 @@
       transition: width 0.15s ease;
     }
     .prompt-box {
-      font-size: 30px;
+      font-size: 32px;
       line-height: 1.9;
       letter-spacing: 0.6px;
-      padding: 16px 18px;
+      padding: 18px 20px;
       background: #f8fafc;
       border-radius: 14px;
-      border: 1px solid #e2e8f0;
-      min-height: 112px;
+      border: 2px solid #e2e8f0;
+      min-height: 120px;
       user-select: none;
       cursor: text;
       word-break: break-word;
@@ -230,13 +343,13 @@
       height: 1px;
     }
     .lang-warn {
-      margin-top: 10px;
-      padding: 8px 12px;
-      border-radius: 10px;
+      margin-top: 12px;
+      padding: 10px 16px;
+      border-radius: 12px;
       background: #fef3c7;
-      border: 1px solid #fcd34d;
+      border: 2px solid #fcd34d;
       color: #92400e;
-      font-size: 13px;
+      font-size: 16px;
       font-weight: 700;
       display: none;
     }
@@ -246,15 +359,15 @@
     .kb-card {
       background: #0f172a;
       border-radius: 20px;
-      padding: 14px 16px;
+      padding: 16px 18px;
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.22);
       overflow-x: auto;
     }
-    .kb-wrap { min-width: 780px; display: flex; flex-direction: column; gap: 6px; }
-    .kb-row { display: flex; gap: 5px; justify-content: center; }
+    .kb-wrap { min-width: 800px; display: flex; flex-direction: column; gap: 6px; }
+    .kb-row { display: flex; gap: 6px; justify-content: center; }
     .key {
-      height: 52px;
-      min-width: 50px;
+      height: 54px;
+      min-width: 52px;
       flex: 1;
       border-radius: 10px;
       background: #ffffff;
@@ -267,15 +380,15 @@
       transition: transform 0.08s, box-shadow 0.12s, background 0.12s;
       user-select: none;
     }
-    .key .k-shift { font-size: 11px; color: #64748b; text-align: right; line-height: 1; }
-    .key .k-main { font-size: 17px; font-weight: 800; color: #0f172a; line-height: 1.1; }
+    .key .k-shift { font-size: 12px; color: #475569; text-align: right; line-height: 1; font-weight: 700; }
+    .key .k-main { font-size: 18px; font-weight: 800; color: #0f172a; line-height: 1.1; }
     .key.home-bump::after {
       content: "";
       position: absolute;
       bottom: 4px;
       left: 50%;
       transform: translateX(-50%);
-      width: 12px;
+      width: 14px;
       height: 3px;
       border-radius: 2px;
       background: #0f172a;
@@ -312,157 +425,221 @@
     .legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px 14px;
       justify-content: center;
-      margin-top: 10px;
-      font-size: 11px;
-      color: #cbd5e1;
+      margin-top: 12px;
+      font-size: 14px;
+      color: #e2e8f0;
     }
-    .legend span { display: inline-flex; align-items: center; gap: 5px; }
-    .dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 13px; height: 13px; border-radius: 4px; display: inline-block; }
 
     /* Custom text panel */
     .custom-box {
       background: #fff;
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       border-radius: 16px;
-      padding: 14px 16px;
+      padding: 16px 18px;
       display: none;
     }
     .custom-box.show { display: block; }
     .custom-box textarea {
       width: 100%;
       border-radius: 10px;
-      border: 1px solid #cbd5e1;
-      padding: 10px;
+      border: 2px solid #cbd5e1;
+      padding: 12px;
       font-family: inherit;
-      font-size: 15px;
-      margin-top: 6px;
+      font-size: 17px;
+      margin-top: 8px;
     }
 
-    /* Result Modal */
+    /* Result Banner */
     .result-banner {
       display: none;
       background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
       border: 2px solid #22c55e;
       border-radius: 20px;
-      padding: 20px;
+      padding: 22px;
       text-align: center;
     }
     .result-banner.show { display: block; }
-    .result-stars { font-size: 34px; letter-spacing: 6px; }
-    .result-banner h2 { margin: 6px 0 4px; color: #14532d; }
-    .result-banner p { margin: 0 0 14px; color: #334155; font-size: 15px; }
+    .result-stars { font-size: 38px; letter-spacing: 6px; }
+    .result-banner h2 { margin: 8px 0 6px; color: #14532d; font-size: 22px; }
+    .result-banner p { margin: 0 0 16px; color: #334155; font-size: 17px; }
 
-    /* Mode Tabs & Quizzes */
-    .mode-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      background: #fff;
-      border: 1px solid var(--border);
-      padding: 8px;
-      border-radius: 16px;
-    }
-    .mode-tab {
-      flex: 1;
-      min-width: 190px;
-      border: none;
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      background: transparent;
-      color: var(--muted);
-      transition: all 0.15s;
-    }
-    .mode-tab:hover { background: #f1f5f9; color: var(--navy); }
-    .mode-tab.active {
-      background: linear-gradient(135deg, #0f2a55, #1d4ed8);
-      color: #fff;
-      box-shadow: 0 3px 10px rgba(29, 78, 216, 0.25);
-    }
-    .view-panel { display: none; flex-direction: column; gap: 14px; }
-    .view-panel.active { display: flex; }
-
+    /* Quiz Cards */
     .quiz-card {
       background: #fff;
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       border-radius: 18px;
-      padding: 18px 20px;
+      padding: 22px 24px;
     }
+    .quiz-card h2 { margin: 0; font-size: 22px; color: var(--navy); }
+    .quiz-sub { margin: 6px 0 0; font-size: 16px; color: var(--muted); }
     .q-item {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
       background: #f8fafc;
     }
-    .q-title { font-size: 15px; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+    .q-title { font-size: 19px; font-weight: 800; color: var(--navy); margin-bottom: 10px; line-height: 1.45; }
     .q-opt {
       display: flex;
       align-items: flex-start;
-      gap: 8px;
-      padding: 8px 12px;
-      border-radius: 10px;
-      border: 1px solid #cbd5e1;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
       background: #fff;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       cursor: pointer;
-      font-size: 14px;
+      font-size: 17px;
+      line-height: 1.45;
     }
+    .q-opt input[type="radio"] { transform: scale(1.25); margin-top: 4px; }
     .q-opt:hover { border-color: var(--blue); background: #eff6ff; }
     .q-opt.opt-correct { border-color: var(--green); background: #dcfce7; font-weight: 700; }
     .q-opt.opt-wrong { border-color: var(--red); background: #fee2e2; }
     .q-exp {
-      margin-top: 6px;
-      padding: 8px 10px;
-      border-radius: 8px;
+      margin-top: 8px;
+      padding: 10px 14px;
+      border-radius: 10px;
       background: #ecfdf5;
       color: #14532d;
-      font-size: 13px;
+      font-size: 15px;
+      border: 1px solid #bbf7d0;
     }
     .timed-textarea {
       width: 100%;
-      min-height: 120px;
+      min-height: 135px;
       border: 2px solid #cbd5e1;
       border-radius: 14px;
-      padding: 14px;
+      padding: 16px;
       font-family: inherit;
-      font-size: 20px;
+      font-size: 22px;
       line-height: 1.7;
       outline: none;
     }
     .timed-textarea:focus { border-color: var(--blue); }
 
+    /* Cloud Sync Status Box */
+    .cloud-banner {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .cloud-banner.show { display: flex; }
+    .cloud-banner.info { background: #eff6ff; color: #1e40af; border: 2px solid #93c5fd; }
+    .cloud-banner.ok { background: #dcfce7; color: #14532d; border: 2px solid #4ade80; }
+    .cloud-banner.err { background: #fef2f2; color: #991b1b; border: 2px solid #fca5a5; }
+
+    /* Teacher Dashboard */
+    .teacher-login-box {
+      max-width: 500px;
+      margin: 18px auto;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    .teacher-login-box h2 { margin: 0 0 6px; font-size: 24px; color: var(--navy); }
+    .teacher-login-box p { margin: 0 0 18px; font-size: 16px; color: var(--muted); }
+    .teacher-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: end;
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .teacher-table-wrap {
+      overflow-x: auto;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      background: #fff;
+    }
+    .teacher-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 16px;
+      min-width: 760px;
+    }
+    .teacher-table th {
+      background: #0f2a55;
+      color: #fff;
+      padding: 12px 14px;
+      text-align: left;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .teacher-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: middle;
+    }
+    .teacher-table tr:nth-child(even) td { background: #f8fafc; }
+    .teacher-table tr:hover td { background: #eff6ff; }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-pass { background: #dcfce7; color: #166534; }
+    .badge-mid { background: #fef3c7; color: #92400e; }
+    .badge-fail { background: #fee2e2; color: #991b1b; }
+    .badge-none { background: #e2e8f0; color: #475569; }
+    .setup-alert {
+      background: #fffbeb;
+      border: 2px solid #f59e0b;
+      border-radius: 16px;
+      padding: 18px 20px;
+      color: #78350f;
+      font-size: 16px;
+    }
+
     /* Official A4 Print Report (TH SarabunPSK 16pt) */
     .print-sheet { display: none; }
     @media print {
-      @page { size: A4 portrait; margin: 18mm 18mm 18mm 22mm; }
+      @page { size: A4 portrait; margin: 16mm 16mm 16mm 20mm; }
       body { background: #fff !important; }
       .no-print { display: none !important; }
-      .print-sheet {
+      .print-sheet.active-print {
         display: block !important;
         font-family: 'TH SarabunPSK', 'THSarabunPSK', 'Sarabun', serif !important;
         font-size: 16pt !important;
-        line-height: 1.5;
+        line-height: 1.45;
         color: #000;
       }
-      .print-sheet h1 { font-size: 20pt; text-align: center; margin: 0; }
-      .print-sheet h2 { font-size: 18pt; text-align: center; margin: 4px 0 14px; }
+      .print-sheet h1 { font-size: 20pt !important; font-weight: 700; text-align: center; margin: 0; }
+      .print-sheet h2 { font-size: 18pt !important; font-weight: 700; text-align: center; margin: 4px 0 12px; }
+      .print-sheet p { font-size: 16pt !important; margin: 6px 0; }
       .print-sheet table {
         width: 100%;
         border-collapse: collapse;
-        margin-top: 12px;
+        margin-top: 10px;
         font-family: 'TH SarabunPSK', 'THSarabunPSK', serif !important;
         font-size: 16pt !important;
       }
       .print-sheet th, .print-sheet td {
         border: 1px solid #000;
-        padding: 6px 10px;
+        padding: 5px 8px;
+        font-size: 16pt !important;
       }
+      .print-sheet th { background: #f1f5f9 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
   </style>
 </head>
@@ -475,168 +652,333 @@
           <p>สื่อวิชาการใช้งานโปรแกรมสำนักงาน (MS Word) • แป้นพิมพ์เกษมณี • โรงเรียนแม่ต๋ำตาดควันวิทยาคม</p>
         </div>
         <div class="controls">
-          <input type="text" id="studentName" placeholder="ชื่อ-สกุล / ชั้นห้อง (เช่น ด.ช.กิตติ ม.1/1)" />
           <button class="btn btn-ghost" id="btnSound">🔊 เสียง: เปิด</button>
           <button class="btn btn-ghost" id="btnCustom">✏️ วางโจทย์เอง</button>
           <button class="btn btn-ghost" id="btnPrint">🖨️ พิมพ์ใบผล (A4)</button>
+          <button class="btn btn-teacher" id="btnToggleTeacher">👨‍🏫 สำหรับครู (ดูสถิติสอบ)</button>
         </div>
       </div>
     </header>
 
     <main>
-      <!-- Mode Navigation Tabs -->
-      <div class="mode-tabs">
-        <button class="mode-tab active" data-tab="practice">⌨️ ฝึกพิมพ์สัมผัส 6 ด่าน</button>
-        <button class="mode-tab" data-tab="quiz1">📝 แบบทดสอบชุดที่ 1 : ความรู้แป้นพิมพ์ &amp; Word (10 ข้อ)</button>
-        <button class="mode-tab" data-tab="quiz2">⏱️ แบบทดสอบชุดที่ 2 : สอบภาคปฏิบัติจับเวลา 60 วิ</button>
-      </div>
+      <!-- STUDENT WORKSPACE -->
+      <div id="studentWorkspace" style="display:flex; flex-direction:column; gap:16px;">
+        <!-- Student Info Bar -->
+        <section class="student-bar" id="studentBar">
+          <div class="student-bar-head">
+            <span class="student-bar-title">👤 ข้อมูลนักเรียน (กรอกครั้งเดียว ใช้ส่งคะแนนแบบทดสอบทั้ง 2 ชุด)</span>
+            <span class="storage-pill">💾 ฝึกพิมพ์ 6 ด่านเก็บในเครื่อง • ☁️ สอบ 2 ชุดส่งคะแนนให้ครูอัตโนมัติ</span>
+          </div>
+          <div class="student-fields">
+            <div class="field-group">
+              <label for="studentCode">รหัสประจำตัวนักเรียน</label>
+              <input type="text" class="field-input" id="studentCode" maxlength="20" placeholder="เช่น 01234" />
+            </div>
+            <div class="field-group">
+              <label for="studentName">ชื่อ - นามสกุล</label>
+              <input type="text" class="field-input" id="studentName" maxlength="100" placeholder="เช่น ด.ช.กิตติ ใจดี" />
+            </div>
+            <div class="field-group">
+              <label for="studentGrade">ระดับชั้น</label>
+              <select class="field-select" id="studentGrade">
+                <option value="ม.1">ม.1</option>
+                <option value="ม.2">ม.2</option>
+                <option value="ม.3">ม.3</option>
+                <option value="ม.4">ม.4</option>
+                <option value="ม.5">ม.5</option>
+                <option value="ม.6">ม.6</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="studentRoom">ห้องเรียน</label>
+              <select class="field-select" id="studentRoom">
+                <option value="1">ห้อง 1</option>
+                <option value="2">ห้อง 2</option>
+                <option value="3">ห้อง 3</option>
+                <option value="4">ห้อง 4</option>
+                <option value="5">ห้อง 5</option>
+                <option value="6">ห้อง 6</option>
+              </select>
+            </div>
+          </div>
+        </section>
 
-      <!-- VIEW 1: PRACTICE -->
-      <div class="view-panel active" id="panel-practice">
-      <!-- Lesson Selector -->
-      <div class="lesson-bar" id="lessonBar"></div>
+        <!-- Mode Navigation Tabs -->
+        <nav class="mode-tabs" aria-label="เมนูหลัก">
+          <button class="mode-tab active" data-tab="practice">⌨️ ฝึกพิมพ์สัมผัส 6 ด่าน<br /><span style="font-size:14px; font-weight:600; opacity:0.88;">(ฝึกอิสระ • เก็บสถิติในเครื่อง)</span></button>
+          <button class="mode-tab" data-tab="quiz1">📝 แบบทดสอบชุดที่ 1 (10 ข้อ)<br /><span style="font-size:14px; font-weight:600; opacity:0.88;">ความรู้แป้นพิมพ์ &amp; Word • ส่งคะแนนครู</span></button>
+          <button class="mode-tab" data-tab="quiz2">⏱️ แบบทดสอบชุดที่ 2 (60 วินาที)<br /><span style="font-size:14px; font-weight:600; opacity:0.88;">สอบพิมพ์เอกสารจับเวลา • ส่งคะแนนครู</span></button>
+        </nav>
 
-      <!-- Custom Teacher Text -->
-      <div class="custom-box" id="customBox">
-        <strong>โหมดครูวางโจทย์ฝึกพิมพ์เอง (ภาษาไทย):</strong>
-        <textarea id="customText" rows="2" placeholder="พิมพ์หรือวางข้อความภาษาไทยที่ต้องการให้นักเรียนฝึกพิมพ์...">ฟหกด่าสว ฟหกด่าสว เทคโนโลยีช่วยแก้ปัญหาและอำนวยความสะดวกในชีวิตประจำวัน</textarea>
-        <div style="margin-top:8px; display:flex; gap:8px;">
-          <button class="btn btn-primary" id="btnApplyCustom">เริ่มฝึกด้วยข้อความนี้</button>
-          <button class="btn btn-outline" id="btnCloseCustom">ปิด</button>
-        </div>
-      </div>
+        <!-- VIEW 1: PRACTICE -->
+        <div class="view-panel active" id="panel-practice">
+          <!-- Lesson Selector -->
+          <div class="lesson-bar" id="lessonBar"></div>
 
-      <!-- Live Stats -->
-      <div class="stats-grid">
-        <div class="stat-card">
-          <span class="stat-label">ความเร็ว (WPM)</span>
-          <span class="stat-val" id="statWpm">0 <span class="stat-unit">คำ/นาที</span></span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-label">ความแม่นยำ (Accuracy)</span>
-          <span class="stat-val" id="statAcc">100 <span class="stat-unit">%</span></span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-label">เวลาที่ใช้</span>
-          <span class="stat-val" id="statTime">00:00</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-label">พิมพ์ผิด</span>
-          <span class="stat-val" id="statErr">0 <span class="stat-unit">ครั้ง</span></span>
-        </div>
-      </div>
+          <!-- Custom Teacher Text -->
+          <div class="custom-box" id="customBox">
+            <strong style="font-size:18px; color:var(--navy);">โหมดครูวางโจทย์ฝึกพิมพ์เอง (ภาษาไทย):</strong>
+            <textarea id="customText" rows="2" placeholder="พิมพ์หรือวางข้อความภาษาไทยที่ต้องการให้นักเรียนฝึกพิมพ์...">ฟหกด่าสว ฟหกด่าสว เทคโนโลยีช่วยแก้ปัญหาและอำนวยความสะดวกในชีวิตประจำวัน</textarea>
+            <div style="margin-top:10px; display:flex; gap:10px;">
+              <button class="btn btn-primary" id="btnApplyCustom">เริ่มฝึกด้วยข้อความนี้</button>
+              <button class="btn btn-outline" id="btnCloseCustom">ปิด</button>
+            </div>
+          </div>
 
-      <!-- Result Banner -->
-      <div class="result-banner" id="resultBanner">
-        <div class="result-stars" id="resStars">⭐⭐⭐</div>
-        <h2 id="resTitle">ยอดเยี่ยม! ผ่านด่านเรียบร้อยแล้ว</h2>
-        <p id="resDetail"></p>
-        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
-          <button class="btn btn-outline" id="btnRetry">🔄 ฝึกด่านนี้อีกครั้ง</button>
-          <button class="btn btn-green" id="btnNextLesson">➡️ ไปด่านถัดไป</button>
-          <button class="btn btn-primary" id="btnPrintResult">🖨️ พิมพ์ใบรายงานผล (A4)</button>
-        </div>
-      </div>
+          <!-- Live Stats -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-label">ความเร็ว (WPM)</span>
+              <span class="stat-val" id="statWpm">0 <span class="stat-unit">คำ/นาที</span></span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">ความแม่นยำ (Accuracy)</span>
+              <span class="stat-val" id="statAcc">100 <span class="stat-unit">%</span></span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">เวลาที่ใช้</span>
+              <span class="stat-val" id="statTime">00:00</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">พิมพ์ผิด</span>
+              <span class="stat-val" id="statErr">0 <span class="stat-unit">ครั้ง</span></span>
+            </div>
+          </div>
 
-      <!-- Typing Prompt Stage -->
-      <div class="stage-card" id="stageCard">
-        <div class="stage-top">
-          <div class="finger-badge" id="fingerHint">วางนิ้วบนแป้นเหย้า (ฟ ห ก ด | ่ า ส ว) แล้วเริ่มพิมพ์ได้เลย</div>
-          <div style="display:flex; gap:8px;">
-            <button class="btn btn-outline" id="btnRestart">🔄 เริ่มใหม่ (Esc)</button>
+          <!-- Result Banner -->
+          <div class="result-banner" id="resultBanner">
+            <div class="result-stars" id="resStars">⭐⭐⭐</div>
+            <h2 id="resTitle">ยอดเยี่ยม! ผ่านด่านเรียบร้อยแล้ว</h2>
+            <p id="resDetail"></p>
+            <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+              <button class="btn btn-outline" id="btnRetry">🔄 ฝึกด่านนี้อีกครั้ง</button>
+              <button class="btn btn-green" id="btnNextLesson">➡️ ไปด่านถัดไป</button>
+              <button class="btn btn-primary" id="btnPrintResult">🖨️ พิมพ์ใบรายงานผล (A4)</button>
+            </div>
+          </div>
+
+          <!-- Typing Prompt Stage -->
+          <div class="stage-card" id="stageCard">
+            <div class="stage-top">
+              <div class="finger-badge" id="fingerHint">วางนิ้วบนแป้นเหย้า (ฟ ห ก ด | ่ า ส ว) แล้วเริ่มพิมพ์ได้เลย</div>
+              <div style="display:flex; gap:8px;">
+                <button class="btn btn-outline" id="btnRestart">🔄 เริ่มใหม่ (Esc)</button>
+              </div>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+            <div class="prompt-box" id="promptBox" title="คลิกที่นี่เพื่อเริ่มพิมพ์"></div>
+            <input type="text" class="hidden-input" id="typingInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+            <div class="lang-warn" id="langWarn">
+              ⚠️ ตรวจพบว่าแป้นพิมพ์ยังเป็นภาษาอังกฤษ! กรุณากดเปลี่ยนภาษาเป็น <strong>ไทย (TH)</strong> (ปุ่ม ~ หรือ Alt+Shift / Win+Space) แล้วพิมพ์ต่อ
+            </div>
+          </div>
+
+          <!-- Kedmanee Visual Keyboard -->
+          <div class="kb-card">
+            <div class="kb-wrap" id="keyboardWrap"></div>
+            <div class="legend">
+              <span><i class="dot" style="background:var(--f-lp)"></i> ก้อยซ้าย</span>
+              <span><i class="dot" style="background:var(--f-lr)"></i> นางซ้าย</span>
+              <span><i class="dot" style="background:var(--f-lm)"></i> กลางซ้าย</span>
+              <span><i class="dot" style="background:var(--f-li)"></i> ชี้ซ้าย (ปุ่มนูน ด)</span>
+              <span><i class="dot" style="background:var(--f-ri)"></i> ชี้ขวา (ปุ่มนูน ่)</span>
+              <span><i class="dot" style="background:var(--f-rm)"></i> กลางขวา</span>
+              <span><i class="dot" style="background:var(--f-rr)"></i> นางขวา</span>
+              <span><i class="dot" style="background:var(--f-rp)"></i> ก้อยขวา</span>
+              <span><i class="dot" style="background:var(--f-th)"></i> นิ้วโป้ง (เว้นวรรค)</span>
+            </div>
+          </div>
+        </div><!-- /panel-practice -->
+
+        <!-- VIEW 2: QUIZ 1 (10 Multiple-Choice Questions on Thai Typing & Word Processing) -->
+        <div class="view-panel" id="panel-quiz1">
+          <div class="quiz-card">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px;">
+              <div>
+                <h2>แบบทดสอบชุดที่ 1 : การพิมพ์สัมผัสภาษาไทย &amp; โปรแกรมประมวลผลคำ (10 ข้อ)</h2>
+                <p class="quiz-sub">เลือกคำตอบที่ถูกต้องที่สุด เกณฑ์ผ่าน 8/10 ข้อ (สลับตัวเลือกอัตโนมัติ และบันทึกคะแนนส่งครูทันทีเมื่อกดส่ง)</p>
+              </div>
+              <div id="q1Badge" style="font-size:18px; font-weight:800; color:var(--blue);"></div>
+            </div>
+            <div id="quiz1Container"></div>
+            <div class="cloud-banner" id="q1CloudStatus"></div>
+            <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center; margin-top:16px;">
+              <span id="q1Status" style="font-size:16px; color:var(--muted); font-weight:600;">กรอกรหัสประจำตัวและชื่อ-สกุลด้านบน แล้วตอบให้ครบทั้ง 10 ข้อ</span>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button class="btn btn-outline" id="btnResetQ1">🔄 ทำใหม่ (สลับตัวเลือก)</button>
+                <button class="btn btn-primary" id="btnSubmitQ1">✅ ส่งคำตอบตรวจคะแนน &amp; ส่งให้ครู</button>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-        <div class="prompt-box" id="promptBox" title="คลิกที่นี่เพื่อเริ่มพิมพ์"></div>
-        <input type="text" class="hidden-input" id="typingInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
-        <div class="lang-warn" id="langWarn">
-          ⚠️ ตรวจพบว่าแป้นพิมพ์ยังเป็นภาษาอังกฤษ! กรุณากดเปลี่ยนภาษาเป็น <strong>ไทย (TH)</strong> (ปุ่ม ~ หรือ Alt+Shift / Win+Space) แล้วพิมพ์ต่อ
-        </div>
-      </div>
 
-      <!-- Kedmanee Visual Keyboard -->
-      <div class="kb-card">
-        <div class="kb-wrap" id="keyboardWrap"></div>
-        <div class="legend">
-          <span><i class="dot" style="background:var(--f-lp)"></i> ก้อยซ้าย</span>
-          <span><i class="dot" style="background:var(--f-lr)"></i> นางซ้าย</span>
-          <span><i class="dot" style="background:var(--f-lm)"></i> กลางซ้าย</span>
-          <span><i class="dot" style="background:var(--f-li)"></i> ชี้ซ้าย (ปุ่มนูน ด)</span>
-          <span><i class="dot" style="background:var(--f-ri)"></i> ชี้ขวา (ปุ่มนูน ่)</span>
-          <span><i class="dot" style="background:var(--f-rm)"></i> กลางขวา</span>
-          <span><i class="dot" style="background:var(--f-rr)"></i> นางขวา</span>
-          <span><i class="dot" style="background:var(--f-rp)"></i> ก้อยขวา</span>
-          <span><i class="dot" style="background:var(--f-th)"></i> นิ้วโป้ง (เว้นวรรค)</span>
-        </div>
-      </div>
-      </div><!-- /panel-practice -->
+        <!-- VIEW 3: QUIZ 2 (60-Second Practical Timed Typing Exam for Office/Word Processing) -->
+        <div class="view-panel" id="panel-quiz2">
+          <div class="quiz-card">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px;">
+              <div>
+                <h2>แบบทดสอบชุดที่ 2 : สอบภาคปฏิบัติจับเวลาพิมพ์เอกสาร 60 วินาที</h2>
+                <p class="quiz-sub">กรอกรหัสประจำตัวและชื่อ-สกุลด้านบน แล้วพิมพ์ข้อความเอกสารสำนักงานด้านล่างภายใน 60 วินาที (เกณฑ์ผ่าน ≥ 15 คำ/นาที และแม่นยำ ≥ 85%)</p>
+              </div>
+              <div style="display:flex; gap:10px; align-items:center;">
+                <span id="t2Clock" style="font-size:26px; font-weight:800; color:var(--red); background:#fee2e2; padding:6px 16px; border-radius:14px;">60 วิ</span>
+                <button class="btn btn-outline" id="btnResetT2">🔄 เริ่มสอบใหม่</button>
+              </div>
+            </div>
 
-      <!-- VIEW 2: QUIZ 1 (10 Multiple-Choice Questions on Thai Typing & Word Processing) -->
-      <div class="view-panel" id="panel-quiz1">
-        <div class="quiz-card">
-          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+            <div class="prompt-box" id="t2Prompt" style="font-size:24px; line-height:1.85; margin-bottom:14px;"></div>
+            <textarea class="timed-textarea" id="t2Input" onpaste="return false" placeholder="คลิกที่นี่แล้วเริ่มพิมพ์ข้อความด้านบน นาฬิกา 60 วินาทีจะเริ่มจับเวลาทันทีเมื่อพิมพ์ตัวแรก (ระบบปิดการคัดลอกวาง)..."></textarea>
+
+            <div class="stats-grid" style="margin-top:14px;">
+              <div class="stat-card"><span class="stat-label">ความเร็วสุทธิ (WPM)</span><span class="stat-val" id="t2Wpm">0 <span class="stat-unit">คำ/นาที</span></span></div>
+              <div class="stat-card"><span class="stat-label">ความแม่นยำ</span><span class="stat-val" id="t2Acc">100 <span class="stat-unit">%</span></span></div>
+              <div class="stat-card"><span class="stat-label">พิมพ์ถูกต้อง</span><span class="stat-val" id="t2Correct">0 <span class="stat-unit">ตัวอักษร</span></span></div>
+              <div class="stat-card"><span class="stat-label">ผลการประเมิน</span><span class="stat-val" id="t2Grade" style="font-size:22px;">รอเริ่มสอบ</span></div>
+            </div>
+            <div class="cloud-banner" id="t2CloudStatus"></div>
+            <div style="margin-top:14px; display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap;">
+              <button class="btn btn-green" id="btnFinishT2">🏁 ส่งผลการสอบปฏิบัติให้ครู</button>
+              <button class="btn btn-primary" id="btnPrintT2">🖨️ พิมพ์ใบรายงานผลรวม (A4)</button>
+            </div>
+          </div>
+        </div>
+      </div><!-- /studentWorkspace -->
+
+      <!-- TEACHER DASHBOARD WORKSPACE (#teacher) -->
+      <div id="teacherWorkspace" style="display:none; flex-direction:column; gap:16px;">
+        <!-- Teacher Login -->
+        <div class="teacher-login-box" id="teacherLoginBox">
+          <h2>👨‍🏫 เข้าสู่ระบบครูผู้สอน</h2>
+          <p>ตรวจสอบสถิติคะแนนแบบทดสอบชุดที่ 1 และชุดที่ 2 ของนักเรียนรายห้อง (เชื่อมต่อฐานข้อมูล Supabase เดียวกับระบบข้อสอบของโรงเรียน)</p>
+          <form id="teacherLoginForm" style="display:flex; flex-direction:column; gap:14px;">
+            <div class="field-group">
+              <label for="teacherEmail">อีเมลครูผู้สอน</label>
+              <input type="email" class="field-input" id="teacherEmail" required placeholder="kimman130@maetamwit.ac.th" autocomplete="username" />
+            </div>
+            <div class="field-group">
+              <label for="teacherPassword">รหัสผ่าน</label>
+              <input type="password" class="field-input" id="teacherPassword" required placeholder="••••••••" autocomplete="current-password" />
+            </div>
+            <div id="teacherLoginErr" style="color:var(--red); font-weight:700; font-size:15px; display:none;"></div>
+            <button type="submit" class="btn btn-primary" id="btnTeacherLogin" style="justify-content:center; padding:13px;">🔐 เข้าสู่หน้าสถิติครูผู้สอน</button>
+          </form>
+        </div>
+
+        <!-- Teacher Dashboard Main -->
+        <div id="teacherDashBox" style="display:none; flex-direction:column; gap:16px;">
+          <div class="quiz-card" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
             <div>
-              <h2 style="margin:0; font-size:18px; color:var(--navy);">แบบทดสอบชุดที่ 1 : การพิมพ์สัมผัสภาษาไทย &amp; โปรแกรมประมวลผลคำ (10 ข้อ)</h2>
-              <p style="margin:4px 0 0; font-size:13px; color:var(--muted);">เลือกคำตอบที่ถูกต้องที่สุด เกณฑ์ผ่าน 8/10 ข้อ (สลับตัวเลือกอัตโนมัติ ตรวจทันที)</p>
+              <h2>📊 แดชบอร์ดสถิติผลการทดสอบพิมพ์สัมผัส &amp; โปรแกรมประมวลผลคำ</h2>
+              <p class="quiz-sub" id="teacherSignedInInfo">ผู้สอน: ครูผู้สอน</p>
             </div>
-            <div id="q1Badge" style="font-size:14px; font-weight:800; color:var(--blue);"></div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn btn-primary" id="btnRefreshTeacher">🔄 รีเฟรชข้อมูล</button>
+              <button class="btn btn-green" id="btnExportCsv">📥 ส่งออก Excel (CSV)</button>
+              <button class="btn btn-outline" id="btnPrintTeacher">🖨️ พิมพ์รายงานห้องเรียน (A4)</button>
+              <button class="btn btn-danger" id="btnTeacherLogout">🚪 ออกจากระบบ</button>
+            </div>
           </div>
-          <div id="quiz1Container"></div>
-          <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center; margin-top:14px;">
-            <span id="q1Status" style="font-size:13px; color:var(--muted);">ตอบให้ครบทั้ง 10 ข้อแล้วกดส่งคำตอบ</span>
-            <div style="display:flex; gap:8px;">
-              <button class="btn btn-outline" id="btnResetQ1">🔄 ทำใหม่ (สลับตัวเลือก)</button>
-              <button class="btn btn-primary" id="btnSubmitQ1">✅ ส่งคำตอบตรวจคะแนน</button>
+
+          <!-- Missing Table Helper (only shown if typing_test_results not created yet) -->
+          <div class="setup-alert" id="teacherSetupAlert" style="display:none;">
+            <strong style="font-size:18px;">⚠️ ยังไม่ได้สร้างตารางเก็บผลสอบ (typing_test_results) บน Supabase</strong>
+            <p style="margin:8px 0 12px;">กรุณากดคัดลอกคำสั่ง SQL ด้านล่าง แล้วนำไปวางและกด <strong>Run</strong> 1 ครั้งในหน้า Supabase SQL Editor จากนั้นกด "รีเฟรชข้อมูล" ได้ทันทีครับ</p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn btn-primary" id="btnCopySql">📋 คัดลอกคำสั่ง SQL สร้างตาราง</button>
+              <a class="btn btn-outline" href="https://supabase.com/dashboard/project/mpkmxhxvcoowemjfdhcu/sql/new" target="_blank" rel="noopener noreferrer">🔗 เปิด Supabase SQL Editor</a>
             </div>
+          </div>
+
+          <!-- Teacher KPIs -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-label">นักเรียนเข้าสอบแล้ว (ตามตัวกรอง)</span>
+              <span class="stat-val" id="tkStudents">0 <span class="stat-unit">คน</span></span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">คะแนนเฉลี่ย ชุดที่ 1 (เต็ม 10)</span>
+              <span class="stat-val" id="tkAvgQ1">- <span class="stat-unit">คะแนน</span></span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">ความเร็วเฉลี่ย ชุดที่ 2 (60 วิ)</span>
+              <span class="stat-val" id="tkAvgWpm">- <span class="stat-unit">WPM</span></span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">จำนวนครั้งที่ส่งสอบทั้งหมด</span>
+              <span class="stat-val" id="tkAttempts">0 <span class="stat-unit">รายการ</span></span>
+            </div>
+          </div>
+
+          <!-- Filters Toolbar -->
+          <div class="teacher-toolbar">
+            <div class="field-group" style="min-width:130px;">
+              <label for="fGrade">ระดับชั้น</label>
+              <select class="field-select" id="fGrade">
+                <option value="ALL">ทุกชั้น</option>
+                <option value="ม.1">ม.1</option>
+                <option value="ม.2">ม.2</option>
+                <option value="ม.3">ม.3</option>
+                <option value="ม.4">ม.4</option>
+                <option value="ม.5">ม.5</option>
+                <option value="ม.6">ม.6</option>
+              </select>
+            </div>
+            <div class="field-group" style="min-width:130px;">
+              <label for="fRoom">ห้องเรียน</label>
+              <select class="field-select" id="fRoom">
+                <option value="ALL">ทุกห้อง</option>
+                <option value="1">ห้อง 1</option>
+                <option value="2">ห้อง 2</option>
+                <option value="3">ห้อง 3</option>
+                <option value="4">ห้อง 4</option>
+                <option value="5">ห้อง 5</option>
+                <option value="6">ห้อง 6</option>
+              </select>
+            </div>
+            <div class="field-group" style="min-width:210px;">
+              <label for="fViewMode">มุมมองตาราง</label>
+              <select class="field-select" id="fViewMode">
+                <option value="summary">สรุปรายคน (คะแนนดีที่สุดของ 2 ชุด)</option>
+                <option value="raw">ประวัติการส่งสอบทั้งหมด (ทุกรอบ)</option>
+              </select>
+            </div>
+            <div class="field-group" style="flex:1; min-width:210px;">
+              <label for="fSearch">ค้นหาชื่อ หรือ รหัสนักเรียน</label>
+              <input type="text" class="field-input" id="fSearch" placeholder="พิมพ์ชื่อหรือรหัสประจำตัว..." />
+            </div>
+          </div>
+
+          <!-- Table -->
+          <div class="teacher-table-wrap">
+            <table class="teacher-table">
+              <thead id="teacherTableHead"></thead>
+              <tbody id="teacherTableBody">
+                <tr><td colspan="8" style="text-align:center; padding:24px; color:var(--muted);">กำลังโหลดข้อมูล...</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
-      </div>
-
-      <!-- VIEW 3: QUIZ 2 (60-Second Practical Timed Typing Exam for Office/Word Processing) -->
-      <div class="view-panel" id="panel-quiz2">
-        <div class="quiz-card">
-          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
-            <div>
-              <h2 style="margin:0; font-size:18px; color:var(--navy);">แบบทดสอบชุดที่ 2 : สอบภาคปฏิบัติจับเวลาพิมพ์เอกสาร 60 วินาที</h2>
-              <p style="margin:4px 0 0; font-size:13px; color:var(--muted);">พิมพ์ข้อความเอกสารสำนักงานด้านล่างให้เร็วและแม่นยำที่สุดภายใน 60 วินาที (เกณฑ์ผ่าน ≥ 15 คำ/นาที และแม่นยำ ≥ 85%)</p>
-            </div>
-            <div style="display:flex; gap:8px; align-items:center;">
-              <span id="t2Clock" style="font-size:24px; font-weight:800; color:var(--red); background:#fee2e2; padding:4px 14px; border-radius:12px;">60 วิ</span>
-              <button class="btn btn-outline" id="btnResetT2">🔄 เริ่มสอบใหม่</button>
-            </div>
-          </div>
-
-          <div class="prompt-box" id="t2Prompt" style="font-size:22px; line-height:1.8; margin-bottom:12px;"></div>
-          <textarea class="timed-textarea" id="t2Input" placeholder="คลิกที่นี่แล้วเริ่มพิมพ์ข้อความด้านบน นาฬิกา 60 วินาทีจะเริ่มจับเวลาทันทีเมื่อพิมพ์ตัวแรก..."></textarea>
-
-          <div class="stats-grid" style="margin-top:12px;">
-            <div class="stat-card"><span class="stat-label">ความเร็วสุทธิ (WPM)</span><span class="stat-val" id="t2Wpm">0 <span class="stat-unit">คำ/นาที</span></span></div>
-            <div class="stat-card"><span class="stat-label">ความแม่นยำ</span><span class="stat-val" id="t2Acc">100 <span class="stat-unit">%</span></span></div>
-            <div class="stat-card"><span class="stat-label">พิมพ์ถูกต้อง</span><span class="stat-val" id="t2Correct">0 <span class="stat-unit">ตัวอักษร</span></span></div>
-            <div class="stat-card"><span class="stat-label">ผลการประเมิน</span><span class="stat-val" id="t2Grade" style="font-size:20px;">รอเริ่มสอบ</span></div>
-          </div>
-          <div style="margin-top:12px; display:flex; justify-content:flex-end; gap:8px;">
-            <button class="btn btn-green" id="btnFinishT2">🏁 ส่งผลการสอบปฏิบัติ</button>
-            <button class="btn btn-primary" id="btnPrintT2">🖨️ พิมพ์ใบรายงานผลรวม (A4)</button>
-          </div>
-        </div>
-      </div>
+      </div><!-- /teacherWorkspace -->
     </main>
   </div>
 
-  <!-- Official A4 Print Report (TH SarabunPSK 16pt) -->
-  <div class="print-sheet" id="printSheet">
+  <!-- Official A4 Print Report: Student Individual Sheet (TH SarabunPSK 16pt) -->
+  <div class="print-sheet" id="printSheetStudent">
     <h1>โรงเรียนแม่ต๋ำตาดควันวิทยาคม อำเภอพญาเม็งราย จังหวัดเชียงราย</h1>
-    <h2>ใบรายงานผลการฝึกพิมพ์สัมผัสภาษาไทย (แป้นพิมพ์เกษมณี)</h2>
+    <h2>ใบรายงานผลการฝึกพิมพ์สัมผัสภาษาไทยและทดสอบโปรแกรมประมวลผลคำ</h2>
     <p>
-      <strong>ชื่อ-สกุล / ชั้นห้อง:</strong> <span id="pName">...........................................................</span>
+      <strong>รหัสประจำตัว:</strong> <span id="pCode">.............</span>
       &nbsp;&nbsp;&nbsp;
-      <strong>วันที่ฝึก:</strong> <span id="pDate"></span>
+      <strong>ชื่อ-สกุล:</strong> <span id="pName">..................................................</span>
+      &nbsp;&nbsp;&nbsp;
+      <strong>ชั้น/ห้อง:</strong> <span id="pRoom">.........</span>
+      &nbsp;&nbsp;&nbsp;
+      <strong>วันที่:</strong> <span id="pDate"></span>
     </p>
     <table>
       <thead>
         <tr>
-          <th style="text-align:left;">ด่านการฝึกพิมพ์</th>
+          <th style="text-align:left;">ด่านการฝึกพิมพ์ (เก็บในเครื่อง)</th>
           <th style="text-align:center;">ความเร็ว (คำ/นาที)</th>
           <th style="text-align:center;">ความแม่นยำ (%)</th>
           <th style="text-align:center;">ระดับผลงาน</th>
@@ -644,7 +986,7 @@
       </thead>
       <tbody id="pTableBody"></tbody>
     </table>
-    <h2 style="margin-top:18px; text-align:left; font-size:17pt;">ผลการทดสอบวัดผล 2 ชุด (วิชาการใช้งานโปรแกรมสำนักงาน / ประมวลผลคำ)</h2>
+    <h2 style="margin-top:16px; text-align:left;">ผลการทดสอบวัดผล 2 ชุด (วิชาการใช้งานโปรแกรมสำนักงาน / ประมวลผลคำ)</h2>
     <table>
       <thead>
         <tr>
@@ -661,7 +1003,158 @@
     </p>
   </div>
 
+  <!-- Official A4 Print Report: Teacher Classroom Summary Sheet (TH SarabunPSK 16pt) -->
+  <div class="print-sheet" id="printSheetTeacher">
+    <h1>โรงเรียนแม่ต๋ำตาดควันวิทยาคม อำเภอพญาเม็งราย จังหวัดเชียงราย</h1>
+    <h2>รายงานสรุปผลคะแนนการทดสอบพิมพ์สัมผัสภาษาไทย &amp; โปรแกรมประมวลผลคำ</h2>
+    <p>
+      <strong>ขอบเขตข้อมูล:</strong> <span id="ptScope">ทุกชั้น/ทุกห้อง</span>
+      &nbsp;&nbsp;&nbsp;
+      <strong>จำนวนผู้เข้าสอบ:</strong> <span id="ptCount">0</span> คน
+      &nbsp;&nbsp;&nbsp;
+      <strong>วันที่พิมพ์:</strong> <span id="ptDate"></span>
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th style="text-align:center; width:46px;">ที่</th>
+          <th style="text-align:center; width:95px;">รหัส</th>
+          <th style="text-align:left;">ชื่อ - นามสกุล</th>
+          <th style="text-align:center; width:75px;">ชั้น/ห้อง</th>
+          <th style="text-align:center; width:95px;">ชุด 1 (/10)</th>
+          <th style="text-align:center; width:130px;">ชุด 2 (WPM/แม่นยำ)</th>
+          <th style="text-align:center; width:125px;">ผลประเมินชุด 2</th>
+        </tr>
+      </thead>
+      <tbody id="ptTableBody"></tbody>
+    </table>
+    <p style="margin-top:28px; text-align:right;">
+      ลงชื่อ .................................................... ครูผู้สอน<br />
+      (นายนิรุด ไชยเกษม)
+    </p>
+  </div>
+
   <script>
+    // ===== SUPABASE CONFIG (Publishable Client Key Only — RLS Protected) =====
+    const SUPABASE_URL = 'https://mpkmxhxvcoowemjfdhcu.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_xRojPFJsMudQbRXSvEjDvA_9CqUbC2K';
+
+    const SETUP_SQL_SNIPPET = `CREATE TABLE IF NOT EXISTS public.typing_test_results (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  student_code text NOT NULL CHECK (char_length(trim(student_code)) BETWEEN 1 AND 20),
+  student_name text NOT NULL CHECK (char_length(trim(student_name)) BETWEEN 2 AND 120),
+  student_grade text NOT NULL CHECK (char_length(trim(student_grade)) BETWEEN 1 AND 20),
+  student_room text NOT NULL CHECK (char_length(trim(student_room)) BETWEEN 1 AND 20),
+  test_type text NOT NULL CHECK (test_type IN ('quiz1_mcq', 'quiz2_timed')),
+  score integer CHECK (score IS NULL OR (score >= 0 AND score <= 10)),
+  max_score integer CHECK (max_score IS NULL OR (max_score >= 1 AND max_score <= 10)),
+  wpm integer CHECK (wpm IS NULL OR (wpm >= 0 AND wpm <= 250)),
+  accuracy integer CHECK (accuracy IS NULL OR (accuracy >= 0 AND accuracy <= 100)),
+  correct_chars integer CHECK (correct_chars IS NULL OR (correct_chars >= 0 AND correct_chars <= 5000)),
+  grade_label text CHECK (grade_label IS NULL OR char_length(grade_label) <= 60),
+  submitted_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_typing_results_submitted ON public.typing_test_results (submitted_at DESC);
+CREATE INDEX IF NOT EXISTS idx_typing_results_room_type ON public.typing_test_results (student_grade, student_room, test_type);
+ALTER TABLE public.typing_test_results ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON TABLE public.typing_test_results FROM PUBLIC, anon, authenticated;
+GRANT INSERT ON TABLE public.typing_test_results TO anon, authenticated;
+GRANT SELECT, DELETE ON TABLE public.typing_test_results TO authenticated;
+DROP POLICY IF EXISTS typing_results_student_insert ON public.typing_test_results;
+CREATE POLICY typing_results_student_insert ON public.typing_test_results FOR INSERT TO anon, authenticated
+WITH CHECK (
+  char_length(trim(student_code)) BETWEEN 1 AND 20
+  AND char_length(trim(student_name)) BETWEEN 2 AND 120
+  AND char_length(trim(student_grade)) BETWEEN 1 AND 20
+  AND char_length(trim(student_room)) BETWEEN 1 AND 20
+  AND ((test_type = 'quiz1_mcq' AND score IS NOT NULL AND max_score = 10 AND score BETWEEN 0 AND 10)
+    OR (test_type = 'quiz2_timed' AND wpm IS NOT NULL AND accuracy IS NOT NULL AND wpm BETWEEN 0 AND 250 AND accuracy BETWEEN 0 AND 100))
+);
+DROP POLICY IF EXISTS typing_results_teacher_select ON public.typing_test_results;
+CREATE POLICY typing_results_teacher_select ON public.typing_test_results FOR SELECT TO authenticated
+USING (EXISTS (SELECT 1 FROM public.teacher_admins ta WHERE ta.user_id = (SELECT auth.uid())));
+DROP POLICY IF EXISTS typing_results_teacher_delete ON public.typing_test_results;
+CREATE POLICY typing_results_teacher_delete ON public.typing_test_results FOR DELETE TO authenticated
+USING (EXISTS (SELECT 1 FROM public.teacher_admins ta WHERE ta.user_id = (SELECT auth.uid())));
+NOTIFY pgrst, 'reload schema';`;
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // ===== STUDENT PROFILE (localStorage) =====
+    const STUDENT_PROFILE_KEY = 'maetamwit_thai_typing_student_v2';
+    function getStudentProfile() {
+      return {
+        code: document.getElementById('studentCode').value.trim(),
+        name: document.getElementById('studentName').value.trim(),
+        grade: document.getElementById('studentGrade').value,
+        room: document.getElementById('studentRoom').value
+      };
+    }
+    function loadStudentProfile() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STUDENT_PROFILE_KEY) || '{}');
+        if (saved.code) document.getElementById('studentCode').value = saved.code;
+        if (saved.name) document.getElementById('studentName').value = saved.name;
+        if (saved.grade) document.getElementById('studentGrade').value = saved.grade;
+        if (saved.room) document.getElementById('studentRoom').value = saved.room;
+      } catch (_) {}
+    }
+    function saveStudentProfile() {
+      localStorage.setItem(STUDENT_PROFILE_KEY, JSON.stringify(getStudentProfile()));
+      document.getElementById('studentBar').classList.remove('highlight-err');
+    }
+    ['studentCode', 'studentName', 'studentGrade', 'studentRoom'].forEach((id) => {
+      const el = document.getElementById(id);
+      el.addEventListener('input', saveStudentProfile);
+      el.addEventListener('change', saveStudentProfile);
+    });
+
+    function requireStudentProfile() {
+      const p = getStudentProfile();
+      if (!p.code || p.name.length < 2) {
+        const bar = document.getElementById('studentBar');
+        bar.classList.add('highlight-err');
+        bar.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        alert('กรุณากรอก "รหัสประจำตัวนักเรียน" และ "ชื่อ-นามสกุล" ในแถบด้านบนให้เรียบร้อยก่อนส่งคะแนนแบบทดสอบครับ');
+        if (!p.code) document.getElementById('studentCode').focus();
+        else document.getElementById('studentName').focus();
+        return null;
+      }
+      return p;
+    }
+
+    async function submitQuizResultToSupabase(payload) {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/typing_test_results`, {
+        method: 'POST',
+        headers: {
+          apikey: SUPABASE_KEY,
+          Authorization: `Bearer ${SUPABASE_KEY}`,
+          'Content-Type': 'application/json',
+          Prefer: 'return=minimal'
+        },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) {
+        const errText = await res.text().catch(() => '');
+        throw new Error(`HTTP ${res.status}: ${errText || res.statusText}`);
+      }
+      return true;
+    }
+
+    function setCloudBanner(elId, type, htmlContent) {
+      const el = document.getElementById(elId);
+      el.className = `cloud-banner show ${type}`;
+      el.innerHTML = htmlContent;
+    }
+
+    // ===== LESSONS (6 Practice Drills — LocalStorage ONLY) =====
     const LESSONS = [
       {
         id: 'L1',
@@ -769,7 +1262,6 @@
       ]
     ];
 
-    // Lookup map char -> { el, needShift, fingerName, shiftSide }
     const charKeyMap = new Map();
     let shiftLeftEl = null;
     let shiftRightEl = null;
@@ -784,7 +1276,7 @@
           const el = document.createElement('div');
           el.className = `key ${fClass} ${wClass || ''} ${bump ? 'home-bump' : ''}`;
           if (base === ' ') {
-            el.innerHTML = `<span class="k-main" style="font-size:13px;">เว้นวรรค (Spacebar)</span>`;
+            el.innerHTML = `<span class="k-main" style="font-size:15px;">เว้นวรรค (Spacebar)</span>`;
           } else {
             el.innerHTML = `<span class="k-shift">${shift || ''}</span><span class="k-main">${base}</span>`;
           }
@@ -804,7 +1296,7 @@
       });
     }
 
-    // Audio synthesizer (Web Audio API — zero external mp3 files)
+    // Audio synthesizer (Web Audio API)
     let soundOn = true;
     let audioCtx = null;
     function playTone(ok) {
@@ -824,7 +1316,9 @@
       } catch (_) {}
     }
 
-    // State
+    // Practice State
+    let currentTab = 'practice';
+    let isTeacherMode = false;
     let currentLessonIdx = 0;
     let targetChars = [];
     let cursor = 0;
@@ -859,7 +1353,7 @@
         btn.innerHTML = `
           <div class="lp-title">${l.title}</div>
           <div class="lp-sub">${l.sub}</div>
-          ${b ? `<div class="lp-stars">${'⭐'.repeat(b.stars)} สูงสุด ${b.wpm} WPM (${b.acc}%)</div>` : ''}
+          ${b ? `<div class="lp-stars">${'⭐'.repeat(b.stars)} สูงสุด ${b.wpm} WPM (${b.acc}%)</div>` : '<div class="lp-sub" style="color:#94a3b8;">ยังไม่ฝึก</div>'}
         `;
         btn.onclick = () => {
           customMode = false;
@@ -884,7 +1378,7 @@
       renderPrompt();
       updateStats();
       highlightNextKey();
-      focusTyping();
+      if (!isTeacherMode && currentTab === 'practice') focusTyping();
     }
 
     function renderPrompt(flashError = false) {
@@ -892,7 +1386,7 @@
       let html = '';
       for (let i = 0; i < targetChars.length; i++) {
         const ch = targetChars[i];
-        const disp = ch === ' ' ? '<span class="space-mark">␣</span>' : ch;
+        const disp = ch === ' ' ? '<span class="space-mark">␣</span>' : escapeHtml(ch);
         if (i < cursor) html += `<span class="ch-done">${disp}</span>`;
         else if (i === cursor) html += `<span class="ch-cur ${flashError ? 'ch-err' : ''}">${disp}</span>`;
         else html += `<span class="ch-todo">${disp}</span>`;
@@ -933,7 +1427,6 @@
     function updateStats() {
       const elapsedSec = startTime ? Math.max(1, (Date.now() - startTime) / 1000) : 0;
       const mins = elapsedSec / 60;
-      // Standard Thai typing: ~5 characters = 1 word
       const wpm = mins > 0 ? Math.round((cursor / 5) / mins) : 0;
       const acc = totalPresses > 0 ? Math.max(0, Math.round(((totalPresses - errors) / totalPresses) * 100)) : 100;
       const mm = String(Math.floor(elapsedSec / 60)).padStart(2, '0');
@@ -960,7 +1453,7 @@
         stars === 2 ? 'เก่งมาก! ฝึกอีกนิดจะได้ 3 ดาวแน่นอน' :
         'ผ่านด่านแล้ว! ลองฝึกซ้ำเพื่อเพิ่มความแม่นยำนะ';
       document.getElementById('resDetail').textContent =
-        `ความเร็ว ${wpm} คำ/นาที • ความแม่นยำ ${acc}% • พิมพ์ผิด ${errors} ครั้ง`;
+        `ความเร็ว ${wpm} คำ/นาที • ความแม่นยำ ${acc}% • พิมพ์ผิด ${errors} ครั้ง (บันทึกสถิติฝึกในเครื่องแล้ว)`;
       document.getElementById('resultBanner').classList.add('show');
     }
 
@@ -969,7 +1462,6 @@
       const ch = Array.from(typed)[0];
       if (!ch) return;
 
-      // Detect English letter when expecting Thai
       const expected = targetChars[cursor];
       const isExpectedThai = /[\u0E00-\u0E7F]/.test(expected);
       const isTypedEng = /^[A-Za-z]$/.test(ch);
@@ -1006,6 +1498,7 @@
     }
 
     function focusTyping() {
+      if (isTeacherMode || currentTab !== 'practice') return;
       const inp = document.getElementById('typingInput');
       inp.value = '';
       inp.focus();
@@ -1020,14 +1513,18 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      const activeTag = document.activeElement?.tagName;
-      if (activeTag === 'TEXTAREA' || document.activeElement?.id === 'studentName') return;
+      if (isTeacherMode || currentTab !== 'practice') return;
+      const activeEl = document.activeElement;
+      const activeTag = activeEl?.tagName;
+      if (activeEl !== typingInput && (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT')) {
+        return;
+      }
       if (e.key === 'Escape') {
         e.preventDefault();
         startLesson(customMode ? document.getElementById('customText').value : LESSONS[currentLessonIdx].text);
         return;
       }
-      if (document.activeElement !== typingInput && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      if (activeEl !== typingInput && !e.ctrlKey && !e.metaKey && !e.altKey && e.key.length === 1) {
         focusTyping();
       }
     });
@@ -1050,6 +1547,7 @@
       focusTyping();
     });
     document.getElementById('btnCustom').addEventListener('click', () => {
+      if (isTeacherMode) return;
       document.getElementById('customBox').classList.toggle('show');
     });
     document.getElementById('btnCloseCustom').addEventListener('click', () => {
@@ -1064,16 +1562,18 @@
       startLesson(txt);
     });
 
-    function prepareAndPrint() {
-      const name = document.getElementById('studentName').value.trim() || '...........................................................';
-      document.getElementById('pName').textContent = name;
+    // ===== PRINT HELPERS (TH SarabunPSK 16pt) =====
+    function printStudentReport() {
+      const p = getStudentProfile();
+      document.getElementById('pCode').textContent = p.code || '.............';
+      document.getElementById('pName').textContent = p.name || '..................................................';
+      document.getElementById('pRoom').textContent = `${p.grade}/${p.room}`;
       document.getElementById('pDate').textContent = new Date().toLocaleDateString('th-TH', { dateStyle: 'long' });
       const best = loadBest();
-      const tbody = document.getElementById('pTableBody');
-      tbody.innerHTML = LESSONS.map((l) => {
+      document.getElementById('pTableBody').innerHTML = LESSONS.map((l) => {
         const b = best[l.id];
         return `<tr>
-          <td>${l.title}</td>
+          <td>${escapeHtml(l.title)}</td>
           <td style="text-align:center;">${b ? b.wpm : '-'}</td>
           <td style="text-align:center;">${b ? b.acc + '%' : '-'}</td>
           <td style="text-align:center;">${b ? (b.stars === 3 ? 'ดีเยี่ยม (3 ดาว)' : b.stars === 2 ? 'ดี (2 ดาว)' : 'ผ่านเกณฑ์ (1 ดาว)') : 'ยังไม่ฝึก'}</td>
@@ -1085,24 +1585,27 @@
         <tr>
           <td>แบบทดสอบชุดที่ 1 : ความรู้แป้นพิมพ์ภาษาไทย &amp; โปรแกรมประมวลผลคำ (10 ข้อ)</td>
           <td style="text-align:center;">${q1Res ? `${q1Res.score} / 10 คะแนน` : 'ยังไม่สอบ'}</td>
-          <td style="text-align:center;">${q1Res ? (q1Res.score >= 8 ? 'ผ่านเกณฑ์ (ดีเยี่ยม)' : q1Res.score >= 6 ? 'ผ่านเกณฑ์' : 'ควรทบทวน') : '-'}</td>
+          <td style="text-align:center;">${q1Res ? (q1Res.score >= 8 ? 'ผ่านเกณฑ์ดีเยี่ยม' : q1Res.score >= 6 ? 'ผ่านเกณฑ์' : 'ควรทบทวน') : '-'}</td>
         </tr>
         <tr>
           <td>แบบทดสอบชุดที่ 2 : สอบภาคปฏิบัติจับเวลาพิมพ์เอกสาร 60 วินาที</td>
           <td style="text-align:center;">${q2Res ? `${q2Res.wpm} คำ/นาที (แม่นยำ ${q2Res.acc}%)` : 'ยังไม่สอบ'}</td>
-          <td style="text-align:center;">${q2Res ? q2Res.grade : '-'}</td>
+          <td style="text-align:center;">${q2Res ? escapeHtml(q2Res.grade) : '-'}</td>
         </tr>
       `;
+      document.getElementById('printSheetStudent').classList.add('active-print');
+      document.getElementById('printSheetTeacher').classList.remove('active-print');
       window.print();
     }
-    document.getElementById('btnPrint').addEventListener('click', prepareAndPrint);
-    document.getElementById('btnPrintResult').addEventListener('click', prepareAndPrint);
-    document.getElementById('btnPrintT2').addEventListener('click', prepareAndPrint);
+    document.getElementById('btnPrint').addEventListener('click', printStudentReport);
+    document.getElementById('btnPrintResult').addEventListener('click', printStudentReport);
+    document.getElementById('btnPrintT2').addEventListener('click', printStudentReport);
 
     // ===== MODE TABS =====
     document.querySelectorAll('.mode-tab').forEach((tab) => {
       tab.addEventListener('click', () => {
         const target = tab.getAttribute('data-tab');
+        currentTab = target;
         document.querySelectorAll('.mode-tab').forEach((t) => t.classList.remove('active'));
         document.querySelectorAll('.view-panel').forEach((p) => p.classList.remove('active'));
         tab.classList.add('active');
@@ -1111,7 +1614,7 @@
       });
     });
 
-    // ===== QUIZ 1 : 10 LENGTH-BALANCED QUESTIONS (THAI TYPING + MS WORD) =====
+    // ===== QUIZ 1 : 10 LENGTH-BALANCED QUESTIONS (SUBMITS TO SUPABASE) =====
     const QUIZ1_BANK = [
       {
         q: 'แป้นเหย้า (Home Row) สำหรับวางนิ้วมือซ้ายทั้ง 4 นิ้ว (ก้อย นาง กลาง ชี้) คือชุดอักษรใด?',
@@ -1227,6 +1730,7 @@
 
     let q1Order = [];
     let q1Submitted = false;
+    let lastQ1Payload = null;
 
     function shuffleArr(arr) {
       const a = [...arr];
@@ -1239,28 +1743,49 @@
 
     function renderQuiz1() {
       q1Submitted = false;
+      lastQ1Payload = null;
       q1Order = QUIZ1_BANK.map((item) => shuffleArr(item.opts.map((_, idx) => idx)));
       const cont = document.getElementById('quiz1Container');
       document.getElementById('q1Badge').textContent = '';
-      document.getElementById('q1Status').textContent = 'ตอบให้ครบทั้ง 10 ข้อแล้วกดส่งคำตอบ';
+      document.getElementById('q1Status').textContent = 'กรอกรหัสประจำตัวและชื่อ-สกุลด้านบน แล้วตอบให้ครบทั้ง 10 ข้อ';
+      document.getElementById('q1CloudStatus').className = 'cloud-banner';
       cont.innerHTML = QUIZ1_BANK.map((item, qi) => {
         const letters = ['ก', 'ข', 'ค', 'ง'];
         const optsHtml = q1Order[qi].map((origIdx, di) => `
           <label class="q-opt" id="q1_${qi}_${origIdx}">
             <input type="radio" name="q1_${qi}" value="${origIdx}" />
-            <span><strong>${letters[di]}.</strong> ${item.opts[origIdx]}</span>
+            <span><strong>${letters[di]}.</strong> ${escapeHtml(item.opts[origIdx])}</span>
           </label>
         `).join('');
         return `<div class="q-item">
-          <div class="q-title">ข้อ ${qi + 1}. ${item.q}</div>
+          <div class="q-title">ข้อ ${qi + 1}. ${escapeHtml(item.q)}</div>
           ${optsHtml}
           <div class="q-exp" id="q1_exp_${qi}" style="display:none;"></div>
         </div>`;
       }).join('');
     }
 
-    document.getElementById('btnSubmitQ1').addEventListener('click', () => {
+    async function syncQ1Payload(payload) {
+      setCloudBanner('q1CloudStatus', 'info', '<span>⏳ กำลังบันทึกคะแนนชุดที่ 1 ส่งให้ครูบนระบบออนไลน์...</span>');
+      try {
+        await submitQuizResultToSupabase(payload);
+        setCloudBanner('q1CloudStatus', 'ok', `<span>✅ ส่งคะแนนชุดที่ 1 (${payload.score}/10 คะแนน) ของ ${escapeHtml(payload.student_name)} (${escapeHtml(payload.student_grade)}/${escapeHtml(payload.student_room)}) ให้ครูเรียบร้อยแล้ว!</span>`);
+      } catch (err) {
+        setCloudBanner('q1CloudStatus', 'err',
+          `<span>⚠️ บันทึกคะแนนในเครื่องแล้ว แต่ยังส่งขึ้นระบบออนไลน์ไม่สำเร็จ (${escapeHtml(err.message)})</span>
+           <button class="btn btn-outline btn-sm" id="btnRetryQ1Sync">🔄 ลองส่งอีกครั้ง</button>`
+        );
+        document.getElementById('btnRetryQ1Sync')?.addEventListener('click', () => {
+          if (lastQ1Payload) syncQ1Payload(lastQ1Payload);
+        });
+      }
+    }
+
+    document.getElementById('btnSubmitQ1').addEventListener('click', async () => {
       if (q1Submitted) return;
+      const profile = requireStudentProfile();
+      if (!profile) return;
+
       let answered = 0;
       let score = 0;
       QUIZ1_BANK.forEach((item, qi) => {
@@ -1285,26 +1810,39 @@
         }
         const expEl = document.getElementById(`q1_exp_${qi}`);
         expEl.style.display = 'block';
-        expEl.innerHTML = `<strong>เฉลย:</strong> ${item.exp}`;
+        expEl.innerHTML = `<strong>เฉลย:</strong> ${escapeHtml(item.exp)}`;
       });
-      const pass = score >= 8;
-      document.getElementById('q1Badge').textContent = `ได้ ${score}/10 คะแนน (${pass ? 'ผ่านเกณฑ์ดีเยี่ยม' : score >= 6 ? 'ผ่านเกณฑ์' : 'ควรทบทวน'})`;
-      document.getElementById('q1Status').textContent = `ตรวจคำตอบเรียบร้อย! บันทึกผลลงใบรายงาน A4 แล้ว`;
+      const gradeLabel = score >= 8 ? 'ผ่านเกณฑ์ดีเยี่ยม' : score >= 6 ? 'ผ่านเกณฑ์' : 'ควรทบทวน';
+      document.getElementById('q1Badge').textContent = `ได้ ${score}/10 คะแนน (${gradeLabel})`;
+      document.getElementById('q1Status').textContent = `ตรวจคำตอบเรียบร้อย! พร้อมพิมพ์ใบรายงาน A4 ได้ทันที`;
       const best = loadBest();
       if (!best._quiz1 || score > best._quiz1.score) {
         best._quiz1 = { score };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(best));
       }
-      playTone(pass);
+      playTone(score >= 8);
+
+      lastQ1Payload = {
+        student_code: profile.code,
+        student_name: profile.name,
+        student_grade: profile.grade,
+        student_room: profile.room,
+        test_type: 'quiz1_mcq',
+        score,
+        max_score: 10,
+        grade_label: gradeLabel
+      };
+      await syncQ1Payload(lastQ1Payload);
     });
     document.getElementById('btnResetQ1').addEventListener('click', renderQuiz1);
 
-    // ===== QUIZ 2 : 60-SECOND TIMED PRACTICAL WORD PROCESSING TYPING EXAM =====
+    // ===== QUIZ 2 : 60-SECOND TIMED PRACTICAL EXAM (SUBMITS TO SUPABASE) =====
     const T2_TEXT = 'โรงเรียนแม่ต๋ำตาดควันวิทยาคม ขอแจ้งกำหนดการฝึกทักษะการใช้งานโปรแกรมประมวลผลคำสำหรับนักเรียนระดับชั้นมัธยมศึกษา เพื่อพัฒนาความคล่องแคล่วในการพิมพ์สัมผัสภาษาไทย การจัดรูปแบบเอกสารราชการด้วยฟอนต์มาตรฐาน และการบันทึกไฟล์งานอย่างถูกต้องปลอดภัย';
     let t2Remaining = 60;
     let t2Timer = null;
     let t2Running = false;
     let t2Done = false;
+    let lastT2Payload = null;
 
     function renderT2Prompt() {
       const typed = Array.from(document.getElementById('t2Input').value);
@@ -1312,17 +1850,18 @@
       let html = '';
       let correct = 0;
       for (let i = 0; i < ref.length; i++) {
+        const ch = escapeHtml(ref[i]);
         if (i < typed.length) {
           if (typed[i] === ref[i]) {
             correct++;
-            html += `<span class="ch-done">${ref[i]}</span>`;
+            html += `<span class="ch-done">${ch}</span>`;
           } else {
-            html += `<span class="ch-err">${ref[i]}</span>`;
+            html += `<span class="ch-err">${ch}</span>`;
           }
         } else if (i === typed.length) {
-          html += `<span class="ch-cur">${ref[i]}</span>`;
+          html += `<span class="ch-cur">${ch}</span>`;
         } else {
-          html += `<span class="ch-todo">${ref[i]}</span>`;
+          html += `<span class="ch-todo">${ch}</span>`;
         }
       }
       document.getElementById('t2Prompt').innerHTML = html;
@@ -1335,13 +1874,36 @@
       return { wpm, acc, correct, typedLen: typed.length };
     }
 
-    function finishT2() {
+    async function syncT2Payload(payload) {
+      setCloudBanner('t2CloudStatus', 'info', '<span>⏳ กำลังบันทึกผลการสอบพิมพ์ 60 วินาที ส่งให้ครูบนระบบออนไลน์...</span>');
+      try {
+        await submitQuizResultToSupabase(payload);
+        setCloudBanner('t2CloudStatus', 'ok', `<span>✅ ส่งผลสอบชุดที่ 2 (${payload.wpm} WPM • แม่นยำ ${payload.accuracy}%) ของ ${escapeHtml(payload.student_name)} (${escapeHtml(payload.student_grade)}/${escapeHtml(payload.student_room)}) ให้ครูเรียบร้อยแล้ว!</span>`);
+      } catch (err) {
+        setCloudBanner('t2CloudStatus', 'err',
+          `<span>⚠️ บันทึกผลในเครื่องแล้ว แต่ยังส่งขึ้นระบบออนไลน์ไม่สำเร็จ (${escapeHtml(err.message)})</span>
+           <button class="btn btn-outline btn-sm" id="btnRetryT2Sync">🔄 ลองส่งอีกครั้ง</button>`
+        );
+        document.getElementById('btnRetryT2Sync')?.addEventListener('click', () => {
+          const p = requireStudentProfile();
+          if (p && lastT2Payload) {
+            lastT2Payload.student_code = p.code;
+            lastT2Payload.student_name = p.name;
+            lastT2Payload.student_grade = p.grade;
+            lastT2Payload.student_room = p.room;
+            syncT2Payload(lastT2Payload);
+          }
+        });
+      }
+    }
+
+    async function finishT2() {
       if (t2Done) return;
       t2Done = true;
       t2Running = false;
       clearInterval(t2Timer);
       document.getElementById('t2Input').disabled = true;
-      const { wpm, acc } = renderT2Prompt();
+      const { wpm, acc, correct } = renderT2Prompt();
       const grade =
         wpm >= 25 && acc >= 92 ? 'ดีเยี่ยม (3 ดาว)' :
         wpm >= 15 && acc >= 85 ? 'ดี / ผ่านเกณฑ์' : 'ควรฝึกเพิ่มเติม';
@@ -1352,6 +1914,38 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(best));
       }
       playTone(wpm >= 15 && acc >= 85);
+
+      const p = getStudentProfile();
+      lastT2Payload = {
+        student_code: p.code,
+        student_name: p.name,
+        student_grade: p.grade,
+        student_room: p.room,
+        test_type: 'quiz2_timed',
+        wpm,
+        accuracy: acc,
+        correct_chars: correct,
+        grade_label: grade
+      };
+
+      if (!p.code || p.name.length < 2) {
+        setCloudBanner('t2CloudStatus', 'err',
+          `<span>⚠️ สอบเสร็จแล้วแต่ยังไม่ได้กรอกรหัสประจำตัวและชื่อ-สกุลด้านบน กรุณากรอกให้ครบแล้วกดส่งผลให้ครู</span>
+           <button class="btn btn-green btn-sm" id="btnSendT2AfterFill">☁️ ส่งผลสอบให้ครู</button>`
+        );
+        document.getElementById('btnSendT2AfterFill')?.addEventListener('click', () => {
+          const filled = requireStudentProfile();
+          if (filled && lastT2Payload) {
+            lastT2Payload.student_code = filled.code;
+            lastT2Payload.student_name = filled.name;
+            lastT2Payload.student_grade = filled.grade;
+            lastT2Payload.student_room = filled.room;
+            syncT2Payload(lastT2Payload);
+          }
+        });
+        return;
+      }
+      await syncT2Payload(lastT2Payload);
     }
 
     function resetT2() {
@@ -1359,11 +1953,13 @@
       t2Remaining = 60;
       t2Running = false;
       t2Done = false;
+      lastT2Payload = null;
       const inp = document.getElementById('t2Input');
       inp.disabled = false;
       inp.value = '';
       document.getElementById('t2Clock').textContent = '60 วิ';
       document.getElementById('t2Grade').textContent = 'รอเริ่มสอบ';
+      document.getElementById('t2CloudStatus').className = 'cloud-banner';
       renderT2Prompt();
     }
 
@@ -1384,10 +1980,431 @@
     document.getElementById('btnFinishT2').addEventListener('click', finishT2);
     document.getElementById('btnResetT2').addEventListener('click', resetT2);
 
+    // ===== TEACHER DASHBOARD (#teacher) =====
+    const TEACHER_SESSION_KEY = 'maetamwit_typing_teacher_session_v1';
+    let teacherSession = null;
+    let teacherRows = [];
+
+    function loadTeacherSession() {
+      try {
+        const raw = sessionStorage.getItem(TEACHER_SESSION_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed?.access_token) return null;
+        return parsed;
+      } catch {
+        return null;
+      }
+    }
+
+    function saveTeacherSession(sess) {
+      teacherSession = sess;
+      if (sess) sessionStorage.setItem(TEACHER_SESSION_KEY, JSON.stringify(sess));
+      else sessionStorage.removeItem(TEACHER_SESSION_KEY);
+    }
+
+    function updateRouteFromHash() {
+      const hash = (window.location.hash || '').toLowerCase();
+      isTeacherMode = hash === '#teacher' || hash === '#/teacher';
+      document.getElementById('studentWorkspace').style.display = isTeacherMode ? 'none' : 'flex';
+      document.getElementById('teacherWorkspace').style.display = isTeacherMode ? 'flex' : 'none';
+      document.getElementById('btnSound').style.display = isTeacherMode ? 'none' : 'inline-flex';
+      document.getElementById('btnCustom').style.display = isTeacherMode ? 'none' : 'inline-flex';
+      document.getElementById('btnPrint').style.display = isTeacherMode ? 'none' : 'inline-flex';
+      document.getElementById('btnToggleTeacher').textContent = isTeacherMode
+        ? '⬅️ กลับหน้าฝึกพิมพ์นักเรียน'
+        : '👨‍🏫 สำหรับครู (ดูสถิติสอบ)';
+
+      if (isTeacherMode) {
+        teacherSession = loadTeacherSession();
+        if (teacherSession) {
+          showTeacherDashboard();
+        } else {
+          document.getElementById('teacherLoginBox').style.display = 'block';
+          document.getElementById('teacherDashBox').style.display = 'none';
+        }
+      } else if (currentTab === 'practice') {
+        focusTyping();
+      }
+    }
+
+    document.getElementById('btnToggleTeacher').addEventListener('click', () => {
+      window.location.hash = isTeacherMode ? '#practice' : '#teacher';
+    });
+    window.addEventListener('hashchange', updateRouteFromHash);
+
+    document.getElementById('teacherLoginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('teacherEmail').value.trim();
+      const password = document.getElementById('teacherPassword').value;
+      const errEl = document.getElementById('teacherLoginErr');
+      const btn = document.getElementById('btnTeacherLogin');
+      errEl.style.display = 'none';
+      btn.disabled = true;
+      btn.textContent = '⏳ กำลังตรวจสอบสิทธิ์ครู...';
+
+      try {
+        const authRes = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+          method: 'POST',
+          headers: {
+            apikey: SUPABASE_KEY,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ email, password })
+        });
+        const authData = await authRes.json();
+        if (!authRes.ok || !authData.access_token) {
+          throw new Error(authData.error_description || authData.msg || 'อีเมลหรือรหัสผ่านไม่ถูกต้อง');
+        }
+
+        // Verify teacher_admins membership
+        const admRes = await fetch(
+          `${SUPABASE_URL}/rest/v1/teacher_admins?select=display_name,email&user_id=eq.${encodeURIComponent(authData.user.id)}`,
+          {
+            headers: {
+              apikey: SUPABASE_KEY,
+              Authorization: `Bearer ${authData.access_token}`
+            }
+          }
+        );
+        const admRows = admRes.ok ? await admRes.json() : [];
+        if (!Array.isArray(admRows) || admRows.length === 0) {
+          throw new Error('บัญชีนี้ไม่มีสิทธิ์ผู้ดูแลครูผู้สอน (teacher_admins)');
+        }
+
+        saveTeacherSession({
+          access_token: authData.access_token,
+          user_id: authData.user.id,
+          email: admRows[0].email || authData.user.email,
+          display_name: admRows[0].display_name || authData.user.email
+        });
+        document.getElementById('teacherPassword').value = '';
+        showTeacherDashboard();
+      } catch (err) {
+        errEl.textContent = '❌ ' + (err.message || 'ไม่สามารถเข้าสู่ระบบได้');
+        errEl.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🔐 เข้าสู่หน้าสถิติครูผู้สอน';
+      }
+    });
+
+    async function showTeacherDashboard() {
+      document.getElementById('teacherLoginBox').style.display = 'none';
+      document.getElementById('teacherDashBox').style.display = 'flex';
+      document.getElementById('teacherSignedInInfo').textContent =
+        `ผู้สอน: ${teacherSession.display_name} (${teacherSession.email})`;
+      await fetchTeacherResults();
+    }
+
+    async function fetchTeacherResults() {
+      if (!teacherSession?.access_token) return;
+      const tbody = document.getElementById('teacherTableBody');
+      tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:24px; color:var(--muted);">⏳ กำลังดึงข้อมูลผลสอบจาก Supabase...</td></tr>`;
+      document.getElementById('teacherSetupAlert').style.display = 'none';
+
+      try {
+        const allRows = [];
+        let offset = 0;
+        const pageSize = 1000;
+        while (true) {
+          const res = await fetch(
+            `${SUPABASE_URL}/rest/v1/typing_test_results?select=*&order=submitted_at.desc`,
+            {
+              headers: {
+                apikey: SUPABASE_KEY,
+                Authorization: `Bearer ${teacherSession.access_token}`,
+                Range: `${offset}-${offset + pageSize - 1}`
+              }
+            }
+          );
+          if (res.status === 401) {
+            saveTeacherSession(null);
+            updateRouteFromHash();
+            alert('เซสชันหมดอายุ กรุณาเข้าสู่ระบบใหม่อีกครั้งครับ');
+            return;
+          }
+          if (!res.ok) {
+            const txt = await res.text();
+            if (res.status === 404 || txt.includes('PGRST205') || txt.includes('typing_test_results')) {
+              document.getElementById('teacherSetupAlert').style.display = 'block';
+              teacherRows = [];
+              renderTeacherView();
+              return;
+            }
+            throw new Error(`HTTP ${res.status}: ${txt}`);
+          }
+          const page = await res.json();
+          allRows.push(...page);
+          if (page.length < pageSize) break;
+          offset += pageSize;
+        }
+        teacherRows = allRows;
+        renderTeacherView();
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:24px; color:var(--red); font-weight:700;">❌ โหลดข้อมูลไม่สำเร็จ: ${escapeHtml(err.message)}</td></tr>`;
+      }
+    }
+
+    function getFilteredRows() {
+      const fGrade = document.getElementById('fGrade').value;
+      const fRoom = document.getElementById('fRoom').value;
+      const fSearch = document.getElementById('fSearch').value.trim().toLowerCase();
+      return teacherRows.filter((r) => {
+        if (fGrade !== 'ALL' && r.student_grade !== fGrade) return false;
+        if (fRoom !== 'ALL' && String(r.student_room) !== fRoom) return false;
+        if (fSearch) {
+          const hay = `${r.student_code} ${r.student_name}`.toLowerCase();
+          if (!hay.includes(fSearch)) return false;
+        }
+        return true;
+      });
+    }
+
+    function aggregateByStudent(rows) {
+      const map = new Map();
+      rows.forEach((r) => {
+        const key = `${r.student_grade}|${r.student_room}|${r.student_code}`;
+        if (!map.has(key)) {
+          map.set(key, {
+            student_code: r.student_code,
+            student_name: r.student_name,
+            student_grade: r.student_grade,
+            student_room: r.student_room,
+            bestQ1: null,
+            bestQ2: null,
+            lastSubmitted: r.submitted_at
+          });
+        }
+        const entry = map.get(key);
+        if (new Date(r.submitted_at) > new Date(entry.lastSubmitted)) {
+          entry.lastSubmitted = r.submitted_at;
+          entry.student_name = r.student_name;
+        }
+        if (r.test_type === 'quiz1_mcq') {
+          if (!entry.bestQ1 || (r.score ?? -1) > (entry.bestQ1.score ?? -1)) {
+            entry.bestQ1 = r;
+          }
+        } else if (r.test_type === 'quiz2_timed') {
+          if (!entry.bestQ2 || (r.wpm ?? -1) > (entry.bestQ2.wpm ?? -1)) {
+            entry.bestQ2 = r;
+          }
+        }
+      });
+      return Array.from(map.values()).sort((a, b) => {
+        const roomCmp = `${a.student_grade}/${a.student_room}`.localeCompare(`${b.student_grade}/${b.student_room}`, 'th');
+        if (roomCmp !== 0) return roomCmp;
+        return String(a.student_code).localeCompare(String(b.student_code), undefined, { numeric: true });
+      });
+    }
+
+    function formatThaiDateTime(iso) {
+      if (!iso) return '-';
+      try {
+        return new Date(iso).toLocaleString('th-TH', {
+          day: '2-digit', month: 'short', year: '2-digit', hour: '2-digit', minute: '2-digit'
+        });
+      } catch {
+        return iso;
+      }
+    }
+
+    function renderTeacherView() {
+      const filtered = getFilteredRows();
+      const summary = aggregateByStudent(filtered);
+      const viewMode = document.getElementById('fViewMode').value;
+
+      // Update KPIs
+      document.getElementById('tkStudents').innerHTML = `${summary.length} <span class="stat-unit">คน</span>`;
+      const q1Scores = summary.filter((s) => s.bestQ1).map((s) => s.bestQ1.score);
+      const q2Wpms = summary.filter((s) => s.bestQ2).map((s) => s.bestQ2.wpm);
+      const avgQ1 = q1Scores.length ? (q1Scores.reduce((a, b) => a + b, 0) / q1Scores.length).toFixed(1) : '-';
+      const avgWpm = q2Wpms.length ? Math.round(q2Wpms.reduce((a, b) => a + b, 0) / q2Wpms.length) : '-';
+      document.getElementById('tkAvgQ1').innerHTML = `${avgQ1} <span class="stat-unit">คะแนน</span>`;
+      document.getElementById('tkAvgWpm').innerHTML = `${avgWpm} <span class="stat-unit">WPM</span>`;
+      document.getElementById('tkAttempts').innerHTML = `${filtered.length} <span class="stat-unit">รายการ</span>`;
+
+      const thead = document.getElementById('teacherTableHead');
+      const tbody = document.getElementById('teacherTableBody');
+
+      if (viewMode === 'summary') {
+        thead.innerHTML = `<tr>
+          <th style="text-align:center;">ที่</th>
+          <th>รหัสประจำตัว</th>
+          <th>ชื่อ - นามสกุล</th>
+          <th style="text-align:center;">ชั้น/ห้อง</th>
+          <th style="text-align:center;">ชุดที่ 1 (ปรนัย /10)</th>
+          <th style="text-align:center;">ชุดที่ 2 (WPM / แม่นยำ)</th>
+          <th style="text-align:center;">ผลประเมินชุด 2</th>
+          <th>ส่งล่าสุด</th>
+        </tr>`;
+        if (summary.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:26px; color:var(--muted);">ยังไม่มีข้อมูลผลสอบตามตัวกรองที่เลือก</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = summary.map((s, idx) => {
+          const q1Badge = s.bestQ1
+            ? `<span class="badge ${s.bestQ1.score >= 8 ? 'badge-pass' : s.bestQ1.score >= 6 ? 'badge-mid' : 'badge-fail'}">${s.bestQ1.score} / 10</span>`
+            : `<span class="badge badge-none">ยังไม่สอบ</span>`;
+          const q2Val = s.bestQ2
+            ? `<strong>${s.bestQ2.wpm} WPM</strong> (${s.bestQ2.accuracy}%)`
+            : `<span class="badge badge-none">ยังไม่สอบ</span>`;
+          const q2Grade = s.bestQ2
+            ? `<span class="badge ${s.bestQ2.wpm >= 15 && s.bestQ2.accuracy >= 85 ? 'badge-pass' : 'badge-fail'}">${escapeHtml(s.bestQ2.grade_label || '-')}</span>`
+            : '-';
+          return `<tr>
+            <td style="text-align:center;">${idx + 1}</td>
+            <td><strong>${escapeHtml(s.student_code)}</strong></td>
+            <td>${escapeHtml(s.student_name)}</td>
+            <td style="text-align:center;">${escapeHtml(s.student_grade)}/${escapeHtml(s.student_room)}</td>
+            <td style="text-align:center;">${q1Badge}</td>
+            <td style="text-align:center;">${q2Val}</td>
+            <td style="text-align:center;">${q2Grade}</td>
+            <td>${escapeHtml(formatThaiDateTime(s.lastSubmitted))}</td>
+          </tr>`;
+        }).join('');
+      } else {
+        thead.innerHTML = `<tr>
+          <th>เวลาส่งสอบ</th>
+          <th>รหัสประจำตัว</th>
+          <th>ชื่อ - นามสกุล</th>
+          <th style="text-align:center;">ชั้น/ห้อง</th>
+          <th style="text-align:center;">ชุดแบบทดสอบ</th>
+          <th style="text-align:center;">ผลคะแนน / WPM</th>
+          <th style="text-align:center;">ผลการประเมิน</th>
+          <th style="text-align:center;">จัดการ</th>
+        </tr>`;
+        if (filtered.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:26px; color:var(--muted);">ยังไม่มีประวัติการส่งสอบตามตัวกรองที่เลือก</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = filtered.map((r) => {
+          const isQ1 = r.test_type === 'quiz1_mcq';
+          const scoreText = isQ1
+            ? `${r.score} / ${r.max_score || 10} คะแนน`
+            : `${r.wpm} WPM (แม่นยำ ${r.accuracy}%)`;
+          return `<tr>
+            <td>${escapeHtml(formatThaiDateTime(r.submitted_at))}</td>
+            <td><strong>${escapeHtml(r.student_code)}</strong></td>
+            <td>${escapeHtml(r.student_name)}</td>
+            <td style="text-align:center;">${escapeHtml(r.student_grade)}/${escapeHtml(r.student_room)}</td>
+            <td style="text-align:center;">${isQ1 ? 'ชุดที่ 1 (ปรนัย)' : 'ชุดที่ 2 (พิมพ์ 60 วิ)'}</td>
+            <td style="text-align:center;"><strong>${escapeHtml(scoreText)}</strong></td>
+            <td style="text-align:center;">${escapeHtml(r.grade_label || '-')}</td>
+            <td style="text-align:center;"><button class="btn btn-outline btn-sm" data-del-id="${escapeHtml(r.id)}">🗑️ ลบ</button></td>
+          </tr>`;
+        }).join('');
+
+        tbody.querySelectorAll('[data-del-id]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const id = btn.getAttribute('data-del-id');
+            if (!confirm('ยืนยันลบรายการผลสอบนี้หรือไม่?')) return;
+            const res = await fetch(`${SUPABASE_URL}/rest/v1/typing_test_results?id=eq.${encodeURIComponent(id)}`, {
+              method: 'DELETE',
+              headers: {
+                apikey: SUPABASE_KEY,
+                Authorization: `Bearer ${teacherSession.access_token}`
+              }
+            });
+            if (res.ok) {
+              teacherRows = teacherRows.filter((row) => row.id !== id);
+              renderTeacherView();
+            } else {
+              alert('ลบข้อมูลไม่สำเร็จ กรุณาลองใหม่');
+            }
+          });
+        });
+      }
+    }
+
+    ['fGrade', 'fRoom', 'fViewMode'].forEach((id) => {
+      document.getElementById(id).addEventListener('change', renderTeacherView);
+    });
+    document.getElementById('fSearch').addEventListener('input', renderTeacherView);
+    document.getElementById('btnRefreshTeacher').addEventListener('click', fetchTeacherResults);
+    document.getElementById('btnTeacherLogout').addEventListener('click', () => {
+      saveTeacherSession(null);
+      updateRouteFromHash();
+    });
+    document.getElementById('btnCopySql').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(SETUP_SQL_SNIPPET);
+        alert('คัดลอกคำสั่ง SQL เรียบร้อยแล้ว! นำไปวางใน Supabase SQL Editor แล้วกด Run ได้เลยครับ');
+      } catch {
+        prompt('คัดลอกคำสั่ง SQL ด้านล่างนี้:', SETUP_SQL_SNIPPET);
+      }
+    });
+
+    function csvCell(val) {
+      const s = String(val ?? '');
+      return `"${s.replace(/"/g, '""')}"`;
+    }
+
+    document.getElementById('btnExportCsv').addEventListener('click', () => {
+      const summary = aggregateByStudent(getFilteredRows());
+      if (summary.length === 0) {
+        alert('ยังไม่มีข้อมูลสำหรับส่งออก');
+        return;
+      }
+      const headers = ['ลำดับ', 'รหัสประจำตัว', 'ชื่อ-สกุล', 'ระดับชั้น', 'ห้อง', 'คะแนนชุดที่1(เต็ม10)', 'ผลชุดที่1', 'ความเร็วชุดที่2(WPM)', 'แม่นยำชุดที่2(%)', 'ผลประเมินชุดที่2', 'เวลาส่งล่าสุด'];
+      const lines = [headers.map(csvCell).join(',')];
+      summary.forEach((s, idx) => {
+        lines.push([
+          idx + 1,
+          s.student_code,
+          s.student_name,
+          s.student_grade,
+          s.student_room,
+          s.bestQ1 ? s.bestQ1.score : '',
+          s.bestQ1 ? (s.bestQ1.grade_label || '') : 'ยังไม่สอบ',
+          s.bestQ2 ? s.bestQ2.wpm : '',
+          s.bestQ2 ? s.bestQ2.accuracy : '',
+          s.bestQ2 ? (s.bestQ2.grade_label || '') : 'ยังไม่สอบ',
+          formatThaiDateTime(s.lastSubmitted)
+        ].map(csvCell).join(','));
+      });
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `typing_scores_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('btnPrintTeacher').addEventListener('click', () => {
+      const summary = aggregateByStudent(getFilteredRows());
+      const fGrade = document.getElementById('fGrade').value;
+      const fRoom = document.getElementById('fRoom').value;
+      const scopeText = fGrade === 'ALL'
+        ? (fRoom === 'ALL' ? 'ทุกชั้น/ทุกห้อง' : `ทุกชั้น ห้อง ${fRoom}`)
+        : (fRoom === 'ALL' ? `ชั้น ${fGrade} ทุกห้อง` : `ชั้น ${fGrade}/${fRoom}`);
+      document.getElementById('ptScope').textContent = scopeText;
+      document.getElementById('ptCount').textContent = String(summary.length);
+      document.getElementById('ptDate').textContent = new Date().toLocaleDateString('th-TH', { dateStyle: 'long' });
+      document.getElementById('ptTableBody').innerHTML = summary.length === 0
+        ? `<tr><td colspan="7" style="text-align:center;">ไม่มีข้อมูล</td></tr>`
+        : summary.map((s, idx) => `<tr>
+            <td style="text-align:center;">${idx + 1}</td>
+            <td style="text-align:center;">${escapeHtml(s.student_code)}</td>
+            <td>${escapeHtml(s.student_name)}</td>
+            <td style="text-align:center;">${escapeHtml(s.student_grade)}/${escapeHtml(s.student_room)}</td>
+            <td style="text-align:center;">${s.bestQ1 ? `${s.bestQ1.score}/10` : '-'}</td>
+            <td style="text-align:center;">${s.bestQ2 ? `${s.bestQ2.wpm} WPM (${s.bestQ2.accuracy}%)` : '-'}</td>
+            <td style="text-align:center;">${s.bestQ2 ? escapeHtml(s.bestQ2.grade_label || '-') : '-'}</td>
+          </tr>`).join('');
+      document.getElementById('printSheetStudent').classList.remove('active-print');
+      document.getElementById('printSheetTeacher').classList.add('active-print');
+      window.print();
+    });
+
+    // ===== INIT =====
+    loadStudentProfile();
     buildKeyboard();
     startLesson(LESSONS[0].text);
     renderQuiz1();
     resetT2();
+    updateRouteFromHash();
   </script>
 </body>
 </html>
