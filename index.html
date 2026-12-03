@@ -618,6 +618,383 @@
       font-size: 16px;
     }
 
+    /* ===== MINI-GAMES HUB & FULL-SCREEN 1-VIEWPORT ARENA ===== */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    @media (max-width: 960px) {
+      .games-grid { grid-template-columns: 1fr; }
+    }
+    .game-card {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+      transition: transform 0.16s, box-shadow 0.16s;
+    }
+    .game-card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(37, 99, 235, 0.16); }
+    .game-card-hero {
+      padding: 24px 20px 18px;
+      color: #fff;
+      position: relative;
+    }
+    .game-card-hero.g-space { background: linear-gradient(135deg, #0f172a 0%, #312e81 60%, #1d4ed8 100%); }
+    .game-card-hero.g-race { background: linear-gradient(135deg, #064e3b 0%, #059669 60%, #10b981 100%); }
+    .game-card-hero.g-balloon { background: linear-gradient(135deg, #0369a1 0%, #0284c7 55%, #38bdf8 100%); }
+    .game-card-icon { font-size: 46px; line-height: 1; margin-bottom: 10px; }
+    .game-card-hero h3 { margin: 0; font-size: 24px; font-weight: 800; line-height: 1.3; }
+    .game-card-hero p { margin: 6px 0 0; font-size: 17px; opacity: 0.94; line-height: 1.45; }
+    .game-card-body {
+      padding: 18px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+    .game-stage-dots {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .g-dot {
+      font-size: 15px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #64748b;
+      border: 1px solid #cbd5e1;
+    }
+    .g-dot.cleared { background: #dcfce7; color: #166534; border-color: #86efac; }
+    .g-dot.unlocked { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+    .game-best-row {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 10px 12px;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* Fullscreen 1-Screen Game Overlay (Zero Scroll!) */
+    .game-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      height: 100dvh;
+      width: 100vw;
+      overflow: hidden;
+      display: none;
+      flex-direction: column;
+      background: #0f172a;
+      color: #fff;
+    }
+    .game-overlay.open { display: flex; }
+    .g-hud {
+      flex: 0 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 18px;
+      background: rgba(15, 23, 42, 0.94);
+      border-bottom: 2px solid rgba(255, 255, 255, 0.14);
+      z-index: 5;
+    }
+    .g-hud-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .g-hud-title { font-size: 22px; font-weight: 800; color: #fff; }
+    .g-stage-bar { display: flex; gap: 6px; align-items: center; }
+    .g-stage-btn {
+      border: 2px solid rgba(255,255,255,0.24);
+      background: rgba(255,255,255,0.1);
+      color: #e2e8f0;
+      border-radius: 10px;
+      padding: 5px 11px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .g-stage-btn.active { background: #f59e0b; color: #0f172a; border-color: #fde68a; }
+    .g-stage-btn.cleared:not(.active) { background: rgba(22, 163, 74, 0.35); border-color: #4ade80; color: #dcfce7; }
+    .g-stage-btn.locked { opacity: 0.42; cursor: not-allowed; }
+    .g-hud-stats { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .g-stat-pill {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 12px;
+      padding: 6px 14px;
+      font-size: 19px;
+      font-weight: 800;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .g-stat-pill.accent { background: rgba(245, 158, 11, 0.22); border-color: #fbbf24; color: #fef08a; }
+    .g-hud-actions { display: flex; gap: 8px; }
+
+    .g-arena {
+      flex: 1 1 auto;
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .g-arena.theme-space {
+      background: radial-gradient(circle at 20% 20%, #1e1b4b 0%, #0f172a 55%, #020617 100%);
+    }
+    .g-arena.theme-race {
+      background: linear-gradient(180deg, #064e3b 0%, #0f172a 100%);
+      padding: 14px 22px;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .g-arena.theme-balloon {
+      background: linear-gradient(180deg, #0284c7 0%, #38bdf8 55%, #bae6fd 100%);
+    }
+
+    /* Space Meteor Entities */
+    .meteor-item {
+      position: absolute;
+      transform: translateX(-50%);
+      padding: 10px 18px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #1e293b, #334155);
+      border: 3px solid #60a5fa;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+      font-size: 27px;
+      font-weight: 800;
+      color: #f8fafc;
+      white-space: nowrap;
+      pointer-events: none;
+      letter-spacing: 0.5px;
+    }
+    .meteor-item.locked-target {
+      border-color: #facc15;
+      box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.35), 0 8px 22px rgba(0,0,0,0.55);
+      background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+    }
+    .meteor-item .m-hit { color: #fde047; text-decoration: underline; }
+    .space-shield {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 54px;
+      background: linear-gradient(180deg, rgba(37,99,235,0.18), rgba(37,99,235,0.55));
+      border-top: 3px dashed #60a5fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      pointer-events: none;
+    }
+    .laser-line {
+      position: absolute;
+      width: 5px;
+      background: linear-gradient(180deg, #fde047, #38bdf8);
+      box-shadow: 0 0 14px #fde047;
+      transform-origin: bottom center;
+      pointer-events: none;
+      border-radius: 99px;
+      z-index: 4;
+    }
+    .pop-burst {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      font-size: 28px;
+      font-weight: 900;
+      color: #fde047;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.7);
+      pointer-events: none;
+      animation: burstUp 0.55s ease-out forwards;
+      z-index: 6;
+    }
+    @keyframes burstUp {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.9); }
+      100% { opacity: 0; transform: translate(-50%, -115%) scale(1.35); }
+    }
+
+    /* Speed Racer Track (Fits 1 Screen!) */
+    .race-track-box {
+      background: #1e293b;
+      border: 3px solid #475569;
+      border-radius: 18px;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 0 0 auto;
+    }
+    .race-lane {
+      position: relative;
+      height: 68px;
+      background: #334155;
+      border-radius: 14px;
+      border: 2px dashed rgba(255,255,255,0.22);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+    }
+    .race-finish-line {
+      position: absolute;
+      right: 14px; top: 0; bottom: 0;
+      width: 14px;
+      background: repeating-linear-gradient(180deg, #fff 0 10px, #0f172a 10px 20px);
+      opacity: 0.85;
+    }
+    .race-lane-label {
+      position: relative;
+      z-index: 2;
+      font-size: 18px;
+      font-weight: 800;
+      background: rgba(15, 23, 42, 0.72);
+      padding: 4px 12px;
+      border-radius: 999px;
+      color: #f8fafc;
+    }
+    .race-car {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 40px;
+      transition: left 0.14s linear;
+      z-index: 3;
+      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.45));
+    }
+    .race-prompt-panel {
+      flex: 1 1 auto;
+      min-height: 0;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 18px;
+      padding: 18px 22px;
+      border: 3px solid #38bdf8;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+      overflow: hidden;
+    }
+    .race-prompt-text {
+      font-size: 30px;
+      line-height: 1.75;
+      font-weight: 700;
+      word-break: break-word;
+      user-select: none;
+    }
+
+    /* Balloon Pop Entities */
+    .balloon-item {
+      position: absolute;
+      transform: translateX(-50%);
+      width: 82px;
+      height: 96px;
+      border-radius: 50% 50% 48% 48% / 56% 56% 44% 44%;
+      border: 3px solid #0f172a;
+      box-shadow: inset -8px -10px 14px rgba(0,0,0,0.12), 0 8px 18px rgba(15,23,42,0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      color: #0f172a;
+    }
+    .balloon-item::after {
+      content: "";
+      position: absolute;
+      bottom: -24px;
+      width: 2px;
+      height: 24px;
+      background: rgba(15,23,42,0.45);
+    }
+    .balloon-item.gold {
+      background: linear-gradient(135deg, #fef08a, #f59e0b) !important;
+      border-color: #b45309 !important;
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.85);
+    }
+    .balloon-char { font-size: 38px; font-weight: 900; line-height: 1; }
+    .balloon-sub { font-size: 12px; font-weight: 800; opacity: 0.82; margin-top: 2px; }
+
+    /* Bottom Control Bar inside 1-Screen Overlay */
+    .g-bottom-bar {
+      flex: 0 0 auto;
+      background: rgba(15, 23, 42, 0.96);
+      border-top: 2px solid rgba(255, 255, 255, 0.16);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      z-index: 5;
+    }
+    .g-input {
+      width: min(560px, 100%);
+      padding: 12px 18px;
+      font-size: 26px;
+      font-weight: 800;
+      font-family: inherit;
+      border-radius: 14px;
+      border: 3px solid #38bdf8;
+      background: #ffffff;
+      color: #0f172a;
+      outline: none;
+      text-align: center;
+    }
+    .g-input:focus { border-color: #facc15; box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.3); }
+    .g-lang-warn {
+      display: none;
+      background: #fef3c7;
+      color: #92400e;
+      border: 2px solid #f59e0b;
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .g-lang-warn.show { display: inline-flex; align-items: center; gap: 6px; }
+    .g-hint-chip {
+      font-size: 18px;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+
+    /* Stage Result Modal inside 1-Screen Arena */
+    .g-result-modal {
+      position: absolute;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      padding: 20px;
+    }
+    .g-result-modal.show { display: flex; }
+    .g-result-card {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 24px;
+      padding: 28px 32px;
+      max-width: 540px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      border: 4px solid #2563eb;
+    }
+    .g-result-emoji { font-size: 54px; line-height: 1.1; }
+    .g-result-card h2 { margin: 8px 0 6px; font-size: 28px; color: var(--navy); }
+    .g-result-card p { margin: 0 0 18px; font-size: 20px; color: var(--muted); line-height: 1.5; }
+    .g-result-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
     /* Official A4 Print Report (TH SarabunPSK 16pt) */
     .print-sheet { display: none; }
     @media print {
@@ -713,6 +1090,7 @@
         <!-- Mode Navigation Tabs -->
         <nav class="mode-tabs" aria-label="เมนูหลัก">
           <button class="mode-tab active" data-tab="practice">⌨️ ฝึกพิมพ์สัมผัส 6 ด่าน<span class="tab-sub">(ฝึกอิสระ • เก็บสถิติในเครื่อง)</span></button>
+          <button class="mode-tab" data-tab="games">🎮 มินิเกมฝึกพิมพ์ (3 เกม)<span class="tab-sub">5 ด่านไต่ระดับความยาก • เล่นเต็ม 1 หน้าจอ</span></button>
           <button class="mode-tab" data-tab="quiz1">📝 แบบทดสอบชุดที่ 1 (10 ข้อ)<span class="tab-sub">ความรู้แป้นพิมพ์ &amp; Word • ส่งคะแนนครู</span></button>
           <button class="mode-tab" data-tab="quiz2">⏱️ แบบทดสอบชุดที่ 2 (60 วินาที)<span class="tab-sub">สอบพิมพ์เอกสารจับเวลา • ส่งคะแนนครู</span></button>
         </nav>
@@ -796,6 +1174,15 @@
             </div>
           </div>
         </div><!-- /panel-practice -->
+
+        <!-- VIEW 1.5: MINI-GAMES HUB (3 GAMES × 5 PROGRESSIVE STAGES) -->
+        <div class="view-panel" id="panel-games">
+          <div class="quiz-card" style="padding:20px 24px;">
+            <h2>🎮 ศูนย์มินิเกมฝึกพิมพ์สัมผัสภาษาไทย (ไต่ระดับความยาก 5 ด่าน • เล่นเต็ม 1 หน้าจอ)</h2>
+            <p class="quiz-sub">เลือกเกมที่ชอบเพื่อเปิดหน้าต่างเล่นเต็ม 1 หน้าจอแบบไม่ต้องเลื่อน ผ่านด่านแรกเพื่อปลดล็อกด่านความยากถัดไปอัตโนมัติ (เก็บสถิติในเครื่อง)</p>
+          </div>
+          <div class="games-grid" id="gamesHubGrid"></div>
+        </div>
 
         <!-- VIEW 2: QUIZ 1 (10 Multiple-Choice Questions on Thai Typing & Word Processing) -->
         <div class="view-panel" id="panel-quiz1">
@@ -967,6 +1354,36 @@
         </div>
       </div><!-- /teacherWorkspace -->
     </main>
+  </div>
+
+  <!-- FULL-SCREEN 1-VIEWPORT GAME OVERLAY (ZERO SCROLLING!) -->
+  <div class="game-overlay no-print" id="gameOverlay" role="dialog" aria-modal="true" aria-label="หน้าต่างมินิเกมฝึกพิมพ์">
+    <div class="g-hud">
+      <div class="g-hud-left">
+        <span class="g-hud-title" id="gHudTitle">🚀 มินิเกม</span>
+        <div class="g-stage-bar" id="gStageBar"></div>
+      </div>
+      <div class="g-hud-stats" id="gHudStats"></div>
+      <div class="g-hud-actions">
+        <button class="btn btn-ghost btn-sm" id="gBtnSound">🔊 เสียง</button>
+        <button class="btn btn-ghost btn-sm" id="gBtnRestart">🔄 เริ่มด่านใหม่</button>
+        <button class="btn btn-danger btn-sm" id="gBtnExit">❌ ออกจากเกม</button>
+      </div>
+    </div>
+    <div class="g-arena" id="gArena"></div>
+    <div class="g-bottom-bar" id="gBottomBar">
+      <input type="text" class="g-input" id="gInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="พิมพ์ภาษาไทยที่นี่..." />
+      <span class="g-lang-warn" id="gLangWarn">⚠️ เปลี่ยนแป้นพิมพ์เป็นภาษาไทย (TH)!</span>
+      <span class="g-hint-chip" id="gHintChip"></span>
+    </div>
+    <div class="g-result-modal" id="gResultModal">
+      <div class="g-result-card">
+        <div class="g-result-emoji" id="gResEmoji">🏆</div>
+        <h2 id="gResTitle">ผ่านด่านแล้ว!</h2>
+        <p id="gResDesc"></p>
+        <div class="g-result-btns" id="gResBtns"></div>
+      </div>
+    </div>
   </div>
 
   <!-- Official A4 Print Report: Student Individual Sheet (TH SarabunPSK 16pt) -->
@@ -1505,7 +1922,7 @@ NOTIFY pgrst, 'reload schema';`;
     }
 
     function focusTyping() {
-      if (isTeacherMode || currentTab !== 'practice') return;
+      if (isTeacherMode || currentTab !== 'practice' || activeGame) return;
       const inp = document.getElementById('typingInput');
       inp.value = '';
       inp.focus();
@@ -1520,6 +1937,13 @@ NOTIFY pgrst, 'reload schema';`;
     });
 
     document.addEventListener('keydown', (e) => {
+      if (activeGame) {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeGameOverlay();
+        }
+        return;
+      }
       if (isTeacherMode || currentTab !== 'practice') return;
       const activeEl = document.activeElement;
       const activeTag = activeEl?.tagName;
@@ -2405,9 +2829,729 @@ NOTIFY pgrst, 'reload schema';`;
       window.print();
     });
 
+    // ===== MINI-GAMES ENGINE (3 FULL-SCREEN 1-VIEWPORT GAMES × 5 PROGRESSIVE STAGES) =====
+    const GAMES_STORAGE_KEY = 'maetamwit_thai_games_v1';
+    let activeGame = null; // 'space' | 'race' | 'balloon' | null
+    let activeStage = 1;
+    let gameRafId = null;
+    let gameIntervalId = null;
+    let gameState = null;
+
+    function loadGamesProgress() {
+      const def = {
+        space: { unlocked: 1, cleared: [], bestScore: 0 },
+        race: { unlocked: 1, cleared: [], bestWpm: 0 },
+        balloon: { unlocked: 1, cleared: [], bestScore: 0 }
+      };
+      try {
+        const raw = JSON.parse(localStorage.getItem(GAMES_STORAGE_KEY) || '{}');
+        return {
+          space: { ...def.space, ...(raw.space || {}) },
+          race: { ...def.race, ...(raw.race || {}) },
+          balloon: { ...def.balloon, ...(raw.balloon || {}) }
+        };
+      } catch {
+        return def;
+      }
+    }
+
+    function saveGameProgress(gameId, stageNo, cleared, metricVal) {
+      const p = loadGamesProgress();
+      const g = p[gameId];
+      if (cleared) {
+        if (!g.cleared.includes(stageNo)) g.cleared.push(stageNo);
+        g.unlocked = Math.min(5, Math.max(g.unlocked, stageNo + 1));
+      }
+      if (gameId === 'race') {
+        if (metricVal > (g.bestWpm || 0)) g.bestWpm = metricVal;
+      } else {
+        if (metricVal > (g.bestScore || 0)) g.bestScore = metricVal;
+      }
+      localStorage.setItem(GAMES_STORAGE_KEY, JSON.stringify(p));
+      renderGamesHub();
+    }
+
+    const SPACE_STAGES = [
+      { stage: 1, name: 'ด่าน 1 : แป้นเหย้า', goal: 8, speed: 34, spawnMs: 2600, maxOnScreen: 3, words: ['กา', 'ดาว', 'หาว', 'สาก', 'กาด', 'สาด', 'ฝาก', 'หก', 'สด', 'ด่า', 'กว่า', 'ฟาก', 'เก่ง', 'เสา', 'เดา', 'เก้า'] },
+      { stage: 2, name: 'ด่าน 2 : คำ 1 พยางค์', goal: 10, speed: 44, spawnMs: 2300, maxOnScreen: 4, words: ['รัก', 'เรียน', 'นอน', 'ยิ้ม', 'บิน', 'ลม', 'ไทย', 'ปลา', 'แม่', 'ดิน', 'มือ', 'ใจ', 'ฝัน', 'บ้าน', 'เพื่อน', 'ลม'] },
+      { stage: 3, name: 'ด่าน 3 : คำ 2 พยางค์', goal: 12, speed: 53, spawnMs: 2050, maxOnScreen: 4, words: ['โรงเรียน', 'หนังสือ', 'อาหาร', 'ดอกไม้', 'ทะเล', 'ภูเขา', 'น้ำตก', 'ฝึกฝน', 'แบ่งปัน', 'ใบบัว', 'มะม่วง', 'ภาษา', 'ความสุข', 'เวลา'] },
+      { stage: 4, name: 'ด่าน 4 : ศัพท์ไอที & Word', goal: 14, speed: 62, spawnMs: 1850, maxOnScreen: 5, words: ['เอกสาร', 'แป้นเหย้า', 'บันทึก', 'ตาราง', 'ผังงาน', 'ตัวแปร', 'เซนเซอร์', 'คีย์ลัด', 'รูปภาพ', 'ฟอนต์', 'หน้าจอ', 'รหัสผ่าน', 'ไฟล์งาน'] },
+      { stage: 5, name: 'ด่าน 5 : บอสเทคโนโลยี!', goal: 16, speed: 72, spawnMs: 1650, maxOnScreen: 5, words: ['คอมพิวเตอร์', 'อินเทอร์เน็ต', 'อัลกอริทึม', 'เทคโนโลยี', 'โปรแกรม', 'ฐานข้อมูล', 'ปัญญาประดิษฐ์', 'เครือข่าย', 'แอปพลิเคชัน', 'วงจรไฟฟ้า', 'ไมโครคอนโทรลเลอร์', 'ไซเบอร์'] }
+    ];
+
+    const RACE_STAGES = [
+      { stage: 1, name: 'สนาม 1 : มือใหม่หัดซิ่ง', botWpm: 10, text: 'ฟหกด ่าสว กา ดาว หาว สาก ฝาก กาด สาด เก่ง เด่น เสา เหา เดา เก้า สว่าง เด็กเก่ง หัดพิมพ์สัมผัส' },
+      { stage: 2, name: 'สนาม 2 : ถนนสายหลัก', botWpm: 14, text: 'นักเรียนวางนิ้วบนแป้นเหย้าให้ถูกต้อง ฝึกพิมพ์ทุกวันวันละสิบนาที จะช่วยให้พิมพ์ได้เร็วและแม่นยำขึ้นมาก' },
+      { stage: 3, name: 'สนาม 3 : ทางด่วนเอกสาร', botWpm: 18, text: 'การใช้งานโปรแกรมประมวลผลคำควรบันทึกงานเป็นระยะด้วยปุ่มลัดและตั้งชื่อไฟล์ให้ชัดเจน เพื่อป้องกันข้อมูลสูญหายระหว่างทำรายงาน' },
+      { stage: 4, name: 'สนาม 4 : สนามแชมป์ไอที', botWpm: 23, text: 'เทคโนโลยีสารสนเทศช่วยให้การเรียนรู้และการทำงานสะดวกรวดเร็วขึ้น นักเรียนควรใช้สื่อดิจิทัลอย่างปลอดภัยและตรวจสอบความน่าเชื่อถือของข้อมูลเสมอ' },
+      { stage: 5, name: 'สนาม 5 : รอบชิงเจ้าความเร็ว!', botWpm: 28, text: 'โรงเรียนแม่ต๋ำตาดควันวิทยาคมส่งเสริมทักษะการพิมพ์สัมผัสภาษาไทยแป้นเกษมณีและการจัดรูปแบบเอกสารราชการมาตรฐานเพื่อเตรียมความพร้อมสู่อนาคต' }
+    ];
+
+    const BALLOON_STAGES = [
+      { stage: 1, name: 'ด่าน 1 : แป้นเหย้า', goal: 15, timeSec: 45, speed: 54, spawnMs: 1150, chars: Array.from('ฟหกด่าสว') },
+      { stage: 2, name: 'ด่าน 2 : แป้นเหย้าขยาย', goal: 20, timeSec: 45, speed: 66, spawnMs: 980, chars: Array.from('ฟหกดเ้่าสวง') },
+      { stage: 3, name: 'ด่าน 3 : แถวบน', goal: 22, timeSec: 45, speed: 74, spawnMs: 900, chars: Array.from('ๆไำพะัีรนยบล') },
+      { stage: 4, name: 'ด่าน 4 : แถวล่าง', goal: 25, timeSec: 45, speed: 82, spawnMs: 820, chars: Array.from('ผปแอิืทมใฝ') },
+      { stage: 5, name: 'ด่าน 5 : รวมทุกแป้น!', goal: 30, timeSec: 45, speed: 92, spawnMs: 740, chars: Array.from('ฟหกดเ้่าสวงๆไำพะัีรนยบลผปแอิืทมใฝ') }
+    ];
+
+    const GAME_META = [
+      {
+        id: 'space',
+        heroClass: 'g-space',
+        icon: '☄️',
+        title: 'เกมที่ 1 : อุกกาบาตคำไทยพิทักษ์โลก',
+        desc: 'พิมพ์คำศัพท์ไทยเพื่อยิงเลเซอร์ทำลายอุกกาบาตก่อนตกถึงโลก ไล่ระดับจากแป้นเหย้าจนถึงบอสศัพท์เทคโนโลยี!',
+        stages: SPACE_STAGES
+      },
+      {
+        id: 'race',
+        heroClass: 'g-race',
+        icon: '🏎️',
+        title: 'เกมที่ 2 : แข่งรถซิ่งแป้นพิมพ์',
+        desc: 'ซิ่งรถแข่ง 5 สนามประชันความเร็วกับรถบอท AI (10 → 28 WPM) พิมพ์เร็วแม่นแซงเข้าเส้นชัยรับถ้วย!',
+        stages: RACE_STAGES
+      },
+      {
+        id: 'balloon',
+        heroClass: 'g-balloon',
+        icon: '🎈',
+        title: 'เกมที่ 3 : เจาะลูกโป่งจำแป้นนิ้ว',
+        desc: 'กดแป้นให้ตรงกับลูกโป่งสีประจำนิ้วที่ลอยขึ้นภายใน 45 วิ ฝึกความจำนิ้วตั้งแต่แป้นเหย้าจนครบทุกแถว!',
+        stages: BALLOON_STAGES
+      }
+    ];
+
+    function renderGamesHub() {
+      const grid = document.getElementById('gamesHubGrid');
+      if (!grid) return;
+      const prog = loadGamesProgress();
+      grid.innerHTML = GAME_META.map((gm) => {
+        const gp = prog[gm.id];
+        const dots = [1, 2, 3, 4, 5].map((n) => {
+          const isCleared = gp.cleared.includes(n);
+          const isUnlocked = n <= gp.unlocked;
+          const cls = isCleared ? 'cleared' : isUnlocked ? 'unlocked' : '';
+          const icon = isCleared ? '✅' : isUnlocked ? '🔓' : '🔒';
+          return `<span class="g-dot ${cls}">${icon} ด่าน ${n}</span>`;
+        }).join('');
+        const bestLabel = gm.id === 'race'
+          ? `🏆 ความเร็วสูงสุด: ${gp.bestWpm || 0} WPM • ผ่านแล้ว ${gp.cleared.length}/5 สนาม`
+          : `🏆 คะแนนสูงสุด: ${gp.bestScore || 0} แต้ม • ผ่านแล้ว ${gp.cleared.length}/5 ด่าน`;
+        return `<div class="game-card">
+          <div class="game-card-hero ${gm.heroClass}">
+            <div class="game-card-icon">${gm.icon}</div>
+            <h3>${gm.title}</h3>
+            <p>${gm.desc}</p>
+          </div>
+          <div class="game-card-body">
+            <div class="game-stage-dots">${dots}</div>
+            <div class="game-best-row">${bestLabel}</div>
+            <button class="btn btn-primary" style="justify-content:center; margin-top:auto;" data-launch-game="${gm.id}" data-launch-stage="${gp.unlocked}">
+              ▶️ เข้าเล่นเต็ม 1 หน้าจอ (เริ่มด่าน ${gp.unlocked})
+            </button>
+          </div>
+        </div>`;
+      }).join('');
+
+      grid.querySelectorAll('[data-launch-game]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const gid = btn.getAttribute('data-launch-game');
+          const st = Number(btn.getAttribute('data-launch-stage') || '1');
+          openGameOverlay(gid, st);
+        });
+      });
+    }
+
+    function stopGameLoops() {
+      if (gameRafId) { cancelAnimationFrame(gameRafId); gameRafId = null; }
+      if (gameIntervalId) { clearInterval(gameIntervalId); gameIntervalId = null; }
+    }
+
+    function closeGameOverlay() {
+      stopGameLoops();
+      activeGame = null;
+      gameState = null;
+      document.getElementById('gameOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+      renderGamesHub();
+    }
+
+    function showGameResult(emoji, title, desc, passed, canNext) {
+      stopGameLoops();
+      document.getElementById('gResEmoji').textContent = emoji;
+      document.getElementById('gResTitle').textContent = title;
+      document.getElementById('gResDesc').textContent = desc;
+      const btns = document.getElementById('gResBtns');
+      btns.innerHTML = '';
+      const retryBtn = document.createElement('button');
+      retryBtn.className = 'btn btn-outline';
+      retryBtn.textContent = '🔄 เล่นด่านนี้อีกครั้ง';
+      retryBtn.onclick = () => startGameStage(activeGame, activeStage);
+      btns.appendChild(retryBtn);
+
+      if (passed && canNext) {
+        const nextBtn = document.createElement('button');
+        nextBtn.className = 'btn btn-green';
+        nextBtn.textContent = `➡️ ลุยด่าน ${activeStage + 1} (ยากขึ้น!)`;
+        nextBtn.onclick = () => startGameStage(activeGame, activeStage + 1);
+        btns.appendChild(nextBtn);
+      }
+      const exitBtn = document.createElement('button');
+      exitBtn.className = 'btn btn-primary';
+      exitBtn.textContent = '🎮 กลับหน้าเลือกเกม';
+      exitBtn.onclick = closeGameOverlay;
+      btns.appendChild(exitBtn);
+
+      document.getElementById('gResultModal').classList.add('show');
+    }
+
+    function renderGameStageBar() {
+      const prog = loadGamesProgress()[activeGame];
+      const bar = document.getElementById('gStageBar');
+      bar.innerHTML = [1, 2, 3, 4, 5].map((n) => {
+        const cleared = prog.cleared.includes(n);
+        const unlocked = n <= prog.unlocked;
+        const cls = `${n === activeStage ? 'active' : ''} ${cleared ? 'cleared' : ''} ${!unlocked ? 'locked' : ''}`;
+        return `<button class="g-stage-btn ${cls}" data-st="${n}" ${!unlocked ? 'disabled' : ''}>${cleared ? '✅' : !unlocked ? '🔒' : ''} ด่าน ${n}</button>`;
+      }).join('');
+      bar.querySelectorAll('[data-st]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const st = Number(b.getAttribute('data-st'));
+          startGameStage(activeGame, st);
+        });
+      });
+    }
+
+    function flashGameLangWarn() {
+      const w = document.getElementById('gLangWarn');
+      w.classList.add('show');
+      clearTimeout(w._t);
+      w._t = setTimeout(() => w.classList.remove('show'), 2200);
+    }
+
+    function spawnBurst(arena, xPx, yPx, text, color = '#fde047') {
+      const el = document.createElement('div');
+      el.className = 'pop-burst';
+      el.style.left = `${xPx}px`;
+      el.style.top = `${yPx}px`;
+      el.style.color = color;
+      el.textContent = text;
+      arena.appendChild(el);
+      setTimeout(() => el.remove(), 560);
+    }
+
+    function openGameOverlay(gameId, stageNo) {
+      activeGame = gameId;
+      document.body.style.overflow = 'hidden';
+      document.getElementById('gameOverlay').classList.add('open');
+      document.getElementById('gBtnSound').textContent = soundOn ? '🔊 เสียง' : '🔇 ปิดเสียง';
+      startGameStage(gameId, stageNo);
+    }
+
+    function startGameStage(gameId, stageNo) {
+      stopGameLoops();
+      activeGame = gameId;
+      activeStage = Math.max(1, Math.min(5, stageNo));
+      document.getElementById('gResultModal').classList.remove('show');
+      document.getElementById('gLangWarn').classList.remove('show');
+      renderGameStageBar();
+
+      const inp = document.getElementById('gInput');
+      inp.value = '';
+      inp.disabled = false;
+
+      if (gameId === 'space') initSpaceGame(SPACE_STAGES[activeStage - 1]);
+      else if (gameId === 'race') initRaceGame(RACE_STAGES[activeStage - 1]);
+      else if (gameId === 'balloon') initBalloonGame(BALLOON_STAGES[activeStage - 1]);
+
+      setTimeout(() => inp.focus(), 40);
+    }
+
+    // --- GAME 1: SPACE WORD METEOR DEFENSE ---
+    function initSpaceGame(cfg) {
+      document.getElementById('gHudTitle').textContent = `☄️ อุกกาบาตคำไทย — ${cfg.name}`;
+      document.getElementById('gInput').placeholder = 'พิมพ์คำบนอุกกาบาตให้ตรงเพื่อยิงทำลาย (กด Esc เพื่อออก)...';
+      document.getElementById('gHintChip').textContent = `เป้าหมาย: ทำลาย ${cfg.goal} ลูก • กด Space เพื่อล้างคำพิมพ์`;
+      const arena = document.getElementById('gArena');
+      arena.className = 'g-arena theme-space';
+      arena.innerHTML = `<div class="space-shield" id="spaceShield">🚀</div>`;
+
+      gameState = {
+        cfg,
+        score: 0,
+        destroyed: 0,
+        lives: 5,
+        combo: 0,
+        maxCombo: 0,
+        meteors: [],
+        lastTime: performance.now(),
+        lastSpawn: 0,
+        nextId: 1
+      };
+
+      const updateHud = () => {
+        document.getElementById('gHudStats').innerHTML = `
+          <span class="g-stat-pill">🎯 ${gameState.destroyed} / ${cfg.goal} ลูก</span>
+          <span class="g-stat-pill accent">⭐ ${gameState.score} แต้ม</span>
+          <span class="g-stat-pill">🔥 x${gameState.combo}</span>
+          <span class="g-stat-pill">${'❤️'.repeat(Math.max(0, gameState.lives))}${'🖤'.repeat(Math.max(0, 5 - gameState.lives))}</span>
+        `;
+      };
+
+      const spawnMeteor = () => {
+        if (gameState.meteors.length >= cfg.maxOnScreen) return;
+        const used = new Set(gameState.meteors.map((m) => m.word));
+        const pool = cfg.words.filter((w) => !used.has(w));
+        const word = (pool.length ? pool : cfg.words)[Math.floor(Math.random() * (pool.length || cfg.words.length))];
+        const w = arena.clientWidth || 900;
+        const x = Math.max(120, Math.min(w - 120, 110 + Math.random() * (w - 220)));
+        const el = document.createElement('div');
+        el.className = 'meteor-item';
+        el.textContent = word;
+        el.style.left = `${x}px`;
+        el.style.top = `-46px`;
+        arena.appendChild(el);
+        gameState.meteors.push({ id: gameState.nextId++, word, x, y: -46, el });
+      };
+
+      const fireLaser = (tx, ty) => {
+        const w = arena.clientWidth || 900;
+        const h = arena.clientHeight || 500;
+        const sx = w / 2;
+        const sy = h - 42;
+        const dx = tx - sx;
+        const dy = ty - sy;
+        const len = Math.hypot(dx, dy);
+        const angle = Math.atan2(dx, -dy) * (180 / Math.PI);
+        const beam = document.createElement('div');
+        beam.className = 'laser-line';
+        beam.style.left = `${sx}px`;
+        beam.style.bottom = `42px`;
+        beam.style.height = `${len}px`;
+        beam.style.transform = `rotate(${angle}deg)`;
+        arena.appendChild(beam);
+        setTimeout(() => beam.remove(), 180);
+      };
+
+      gameState.onInput = (val) => {
+        if (/[A-Za-z]/.test(val)) {
+          flashGameLangWarn();
+          document.getElementById('gInput').value = val.replace(/[A-Za-z]/g, '');
+          return;
+        }
+        if (val.endsWith(' ')) {
+          document.getElementById('gInput').value = '';
+          val = '';
+        }
+        const typed = val.trim();
+        let hitIdx = -1;
+        // Highlight prefix matches
+        gameState.meteors.forEach((m, idx) => {
+          if (typed && m.word === typed && hitIdx === -1) {
+            hitIdx = idx;
+          } else if (typed && m.word.startsWith(typed)) {
+            m.el.classList.add('locked-target');
+            m.el.innerHTML = `<span class="m-hit">${escapeHtml(typed)}</span>${escapeHtml(m.word.slice(typed.length))}`;
+          } else {
+            m.el.classList.remove('locked-target');
+            m.el.textContent = m.word;
+          }
+        });
+
+        if (hitIdx !== -1) {
+          const target = gameState.meteors.splice(hitIdx, 1)[0];
+          fireLaser(target.x, target.y + 24);
+          gameState.combo++;
+          gameState.maxCombo = Math.max(gameState.maxCombo, gameState.combo);
+          const pts = 10 + Math.min(20, gameState.combo * 2);
+          gameState.score += pts;
+          gameState.destroyed++;
+          spawnBurst(arena, target.x, target.y + 18, `💥 +${pts}`);
+          target.el.remove();
+          document.getElementById('gInput').value = '';
+          playTone(true);
+          updateHud();
+
+          if (gameState.destroyed >= cfg.goal) {
+            saveGameProgress('space', cfg.stage, true, gameState.score);
+            renderGameStageBar();
+            showGameResult(
+              cfg.stage === 5 ? '👑' : '🚀',
+              cfg.stage === 5 ? 'พิชิตครบทั้ง 5 ด่าน! สุดยอดผู้พิทักษ์แป้นพิมพ์!' : `ผ่าน ${cfg.name} เรียบร้อยแล้ว!`,
+              `ทำลายครบ ${cfg.goal} ลูก • คะแนนรวม ${gameState.score} แต้ม • Combo สูงสุด x${gameState.maxCombo}`,
+              true,
+              cfg.stage < 5
+            );
+          }
+        }
+      };
+
+      updateHud();
+      spawnMeteor();
+
+      const tick = (now) => {
+        if (activeGame !== 'space') return;
+        const dt = Math.min(0.08, (now - gameState.lastTime) / 1000);
+        gameState.lastTime = now;
+        if (now - gameState.lastSpawn >= cfg.spawnMs) {
+          spawnMeteor();
+          gameState.lastSpawn = now;
+        }
+        const dangerY = (arena.clientHeight || 500) - 62;
+        for (let i = gameState.meteors.length - 1; i >= 0; i--) {
+          const m = gameState.meteors[i];
+          m.y += cfg.speed * dt;
+          m.el.style.top = `${m.y}px`;
+          if (m.y >= dangerY) {
+            m.el.remove();
+            gameState.meteors.splice(i, 1);
+            gameState.lives--;
+            gameState.combo = 0;
+            playTone(false);
+            spawnBurst(arena, m.x, dangerY - 12, '💔 โดนชน!', '#f87171');
+            updateHud();
+            if (gameState.lives <= 0) {
+              saveGameProgress('space', cfg.stage, false, gameState.score);
+              showGameResult(
+                '💥',
+                'ยานเกราะแตกแล้ว! ลองป้องกันใหม่อีกครั้ง',
+                `ทำลายได้ ${gameState.destroyed}/${cfg.goal} ลูก • คะแนน ${gameState.score} แต้ม`,
+                false,
+                false
+              );
+              return;
+            }
+          }
+        }
+        gameRafId = requestAnimationFrame(tick);
+      };
+      gameRafId = requestAnimationFrame(tick);
+    }
+
+    // --- GAME 2: THAI TYPING SPEED RACER ---
+    function initRaceGame(cfg) {
+      document.getElementById('gHudTitle').textContent = `🏎️ แข่งรถซิ่งแป้นพิมพ์ — ${cfg.name}`;
+      document.getElementById('gInput').placeholder = 'เริ่มพิมพ์ตัวอักษรแรกเพื่อให้รถพุ่งออกตัวทันที...';
+      document.getElementById('gHintChip').textContent = `คู่แข่งบอท AI ความเร็ว ${cfg.botWpm} WPM`;
+      const arena = document.getElementById('gArena');
+      arena.className = 'g-arena theme-race';
+      arena.innerHTML = `
+        <div class="race-track-box">
+          <div class="race-lane">
+            <span class="race-lane-label">🏎️ รถของฉัน (<span id="rMyPct">0%</span>)</span>
+            <div class="race-car" id="rMyCar" style="left: 16%;">🏎️</div>
+            <div class="race-finish-line"></div>
+          </div>
+          <div class="race-lane">
+            <span class="race-lane-label">🤖 รถบอท AI ${cfg.botWpm} WPM (<span id="rBotPct">0%</span>)</span>
+            <div class="race-car" id="rBotCar" style="left: 16%;">🚕</div>
+            <div class="race-finish-line"></div>
+          </div>
+        </div>
+        <div class="race-prompt-panel">
+          <div style="font-size:18px; font-weight:800; color:#1e40af;" id="rFingerHint">🏁 พิมพ์ตัวอักษรตัวแรกเพื่อออกสตาร์ต!</div>
+          <div class="race-prompt-text" id="rPromptText"></div>
+        </div>
+      `;
+
+      const chars = Array.from(cfg.text);
+      gameState = {
+        cfg,
+        chars,
+        cursor: 0,
+        errors: 0,
+        presses: 0,
+        startedAt: null,
+        botPct: 0,
+        done: false
+      };
+
+      const renderRacePrompt = (errFlash = false) => {
+        let html = '';
+        for (let i = 0; i < chars.length; i++) {
+          const disp = chars[i] === ' ' ? '<span class="space-mark">␣</span>' : escapeHtml(chars[i]);
+          if (i < gameState.cursor) html += `<span class="ch-done">${disp}</span>`;
+          else if (i === gameState.cursor) html += `<span class="ch-cur ${errFlash ? 'ch-err' : ''}">${disp}</span>`;
+          else html += `<span class="ch-todo">${disp}</span>`;
+        }
+        document.getElementById('rPromptText').innerHTML = html;
+        const ch = chars[gameState.cursor];
+        const info = ch ? charKeyMap.get(ch) : null;
+        document.getElementById('rFingerHint').textContent = ch
+          ? `ตัวถัดไป: ${ch === ' ' ? 'เว้นวรรค (Spacebar)' : `「 ${ch} 」`}${info ? ` — ใช้ ${info.fingerName}` : ''}`
+          : '🏁 เข้าเส้นชัยแล้ว!';
+      };
+
+      const updateHud = () => {
+        const elapsedSec = gameState.startedAt ? Math.max(0.5, (Date.now() - gameState.startedAt) / 1000) : 0;
+        const wpm = elapsedSec > 0 ? Math.round((gameState.cursor / 5) / (elapsedSec / 60)) : 0;
+        const acc = gameState.presses > 0 ? Math.max(0, Math.round(((gameState.presses - gameState.errors) / gameState.presses) * 100)) : 100;
+        const myPct = Math.min(100, Math.round((gameState.cursor / chars.length) * 100));
+        const botPctInt = Math.min(100, Math.round(gameState.botPct));
+        document.getElementById('rMyPct').textContent = `${myPct}%`;
+        document.getElementById('rBotPct').textContent = `${botPctInt}%`;
+        document.getElementById('rMyCar').style.left = `${16 + myPct * 0.76}%`;
+        document.getElementById('rBotCar').style.left = `${16 + botPctInt * 0.76}%`;
+        document.getElementById('gHudStats').innerHTML = `
+          <span class="g-stat-pill accent">⚡ ${wpm} WPM</span>
+          <span class="g-stat-pill">🎯 แม่นยำ ${acc}%</span>
+          <span class="g-stat-pill">🏁 ระยะทาง ${myPct}%</span>
+        `;
+        return { wpm, acc, elapsedSec };
+      };
+
+      const finishRace = (playerWon) => {
+        if (gameState.done) return;
+        gameState.done = true;
+        const { wpm, acc, elapsedSec } = updateHud();
+        saveGameProgress('race', cfg.stage, playerWon, wpm);
+        renderGameStageBar();
+        playTone(playerWon);
+        showGameResult(
+          playerWon ? (cfg.stage === 5 ? '👑' : '🏆') : '🥈',
+          playerWon
+            ? (cfg.stage === 5 ? 'แชมป์เจ้าความเร็วครบทั้ง 5 สนาม!' : `ชนะเลิศ ${cfg.name}!`)
+            : 'รถบอทเข้าเส้นชัยก่อนนิดเดียว! ลองซิ่งใหม่นะ',
+          `ความเร็วของคุณ ${wpm} WPM (บอท ${cfg.botWpm} WPM) • ความแม่นยำ ${acc}% • เวลา ${elapsedSec.toFixed(1)} วิ`,
+          playerWon,
+          cfg.stage < 5
+        );
+      };
+
+      gameState.onInput = (val) => {
+        if (gameState.done || !val) return;
+        document.getElementById('gInput').value = '';
+        for (const ch of Array.from(val)) {
+          if (gameState.done) break;
+          const expected = chars[gameState.cursor];
+          if (/[\u0E00-\u0E7F]/.test(expected) && /^[A-Za-z]$/.test(ch)) {
+            flashGameLangWarn();
+            playTone(false);
+            return;
+          }
+          if (!gameState.startedAt) gameState.startedAt = Date.now();
+          gameState.presses++;
+          if (ch === expected) {
+            gameState.cursor++;
+            playTone(true);
+            renderRacePrompt(false);
+            updateHud();
+            if (gameState.cursor >= chars.length) {
+              finishRace(true);
+              return;
+            }
+          } else {
+            gameState.errors++;
+            playTone(false);
+            renderRacePrompt(true);
+            updateHud();
+          }
+        }
+      };
+
+      renderRacePrompt();
+      updateHud();
+
+      // Bot moves at cfg.botWpm (1 word = 5 Thai chars)
+      const charsPerSec = (cfg.botWpm * 5) / 60;
+      const pctPerSec = (charsPerSec / chars.length) * 100;
+      let lastT = performance.now();
+      const tick = (now) => {
+        if (activeGame !== 'race' || gameState.done) return;
+        const dt = Math.min(0.1, (now - lastT) / 1000);
+        lastT = now;
+        if (gameState.startedAt) {
+          gameState.botPct += pctPerSec * dt;
+          updateHud();
+          if (gameState.botPct >= 100) {
+            finishRace(false);
+            return;
+          }
+        }
+        gameRafId = requestAnimationFrame(tick);
+      };
+      gameRafId = requestAnimationFrame(tick);
+    }
+
+    // --- GAME 3: KEDMANEE BALLOON POP (5 PROGRESSIVE STAGES) ---
+    function initBalloonGame(cfg) {
+      document.getElementById('gHudTitle').textContent = `🎈 เจาะลูกโป่งจำแป้นนิ้ว — ${cfg.name}`;
+      document.getElementById('gInput').placeholder = 'กดแป้นตัวอักษรไทยให้ตรงกับลูกโป่งที่ลอยขึ้นมาได้เลย!';
+      document.getElementById('gHintChip').textContent = `เป้าหมาย: เจาะครบ ${cfg.goal} ลูก ภายใน ${cfg.timeSec} วิ • ลูกโป่งทอง x2!`;
+      const arena = document.getElementById('gArena');
+      arena.className = 'g-arena theme-balloon';
+      arena.innerHTML = '';
+
+      const fingerColors = {
+        'f-lp': '#fecaca', 'f-lr': '#fed7aa', 'f-lm': '#fef08a', 'f-li': '#bbf7d0',
+        'f-ri': '#bfdbfe', 'f-rm': '#ddd6fe', 'f-rr': '#fbcfe8', 'f-rp': '#e2e8f0'
+      };
+
+      gameState = {
+        cfg,
+        score: 0,
+        popped: 0,
+        hits: 0,
+        misses: 0,
+        combo: 0,
+        maxCombo: 0,
+        timeLeft: cfg.timeSec,
+        balloons: [],
+        lastTime: performance.now(),
+        lastSpawn: 0,
+        done: false
+      };
+
+      const updateHud = () => {
+        document.getElementById('gHudStats').innerHTML = `
+          <span class="g-stat-pill">🎈 ${gameState.popped} / ${cfg.goal} ลูก</span>
+          <span class="g-stat-pill accent">⭐ ${gameState.score} แต้ม</span>
+          <span class="g-stat-pill">🔥 x${gameState.combo}</span>
+          <span class="g-stat-pill" style="${gameState.timeLeft <= 10 ? 'background:#dc2626;' : ''}">⏱️ ${gameState.timeLeft} วิ</span>
+        `;
+      };
+
+      const spawnBalloon = () => {
+        if (gameState.balloons.length >= 7) return;
+        const ch = cfg.chars[Math.floor(Math.random() * cfg.chars.length)];
+        const info = charKeyMap.get(ch);
+        const fClass = info ? Array.from(info.el.classList).find((c) => c.startsWith('f-')) : 'f-ri';
+        const shortFinger = info ? info.fingerName.replace('นิ้ว', '').replace(/\s*\(.*\)/, '') : '';
+        const isGold = Math.random() < 0.16;
+        const w = arena.clientWidth || 900;
+        const h = arena.clientHeight || 500;
+        const x = Math.max(70, Math.min(w - 70, 70 + Math.random() * (w - 140)));
+        const y = h + 20;
+        const el = document.createElement('div');
+        el.className = `balloon-item ${isGold ? 'gold' : ''}`;
+        el.style.background = fingerColors[fClass] || '#bfdbfe';
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        el.innerHTML = `<span class="balloon-char">${escapeHtml(ch)}</span><span class="balloon-sub">${isGold ? '⭐ x2' : escapeHtml(shortFinger)}</span>`;
+        arena.appendChild(el);
+        gameState.balloons.push({ ch, x, y, isGold, el, speed: cfg.speed * (0.88 + Math.random() * 0.28) });
+      };
+
+      const finishBalloon = (passed) => {
+        if (gameState.done) return;
+        gameState.done = true;
+        const total = gameState.hits + gameState.misses;
+        const acc = total > 0 ? Math.round((gameState.hits / total) * 100) : 100;
+        saveGameProgress('balloon', cfg.stage, passed, gameState.score);
+        renderGameStageBar();
+        playTone(passed);
+        showGameResult(
+          passed ? (cfg.stage === 5 ? '👑' : '🎉') : '⏰',
+          passed
+            ? (cfg.stage === 5 ? 'เซียนแป้นเกษมณี! ผ่านครบทั้ง 5 ด่านแล้ว!' : `ผ่าน ${cfg.name} แล้ว!`)
+            : 'หมดเวลาแล้ว! ลองเจาะให้ไวขึ้นอีกนิดนะ',
+          `เจาะได้ ${gameState.popped}/${cfg.goal} ลูก • คะแนน ${gameState.score} แต้ม • แม่นยำ ${acc}% • Combo x${gameState.maxCombo}`,
+          passed,
+          cfg.stage < 5
+        );
+      };
+
+      gameState.onInput = (val) => {
+        if (gameState.done || !val) return;
+        document.getElementById('gInput').value = '';
+        for (const ch of Array.from(val)) {
+          if (gameState.done) break;
+          if (/^[A-Za-z]$/.test(ch)) {
+            flashGameLangWarn();
+            playTone(false);
+            return;
+          }
+          // Find highest (smallest y) balloon matching ch
+          let bestIdx = -1;
+          for (let i = 0; i < gameState.balloons.length; i++) {
+            if (gameState.balloons[i].ch === ch) {
+              if (bestIdx === -1 || gameState.balloons[i].y < gameState.balloons[bestIdx].y) {
+                bestIdx = i;
+              }
+            }
+          }
+          if (bestIdx !== -1) {
+            const b = gameState.balloons.splice(bestIdx, 1)[0];
+            gameState.hits++;
+            gameState.popped++;
+            gameState.combo++;
+            gameState.maxCombo = Math.max(gameState.maxCombo, gameState.combo);
+            const pts = (b.isGold ? 20 : 10) + Math.min(10, gameState.combo);
+            gameState.score += pts;
+            spawnBurst(arena, b.x, b.y + 40, b.isGold ? `🌟 +${pts}` : `💥 +${pts}`, b.isGold ? '#f59e0b' : '#16a34a');
+            b.el.remove();
+            playTone(true);
+            updateHud();
+            if (gameState.popped >= cfg.goal) {
+              finishBalloon(true);
+              return;
+            }
+          } else {
+            gameState.misses++;
+            gameState.combo = 0;
+            playTone(false);
+            updateHud();
+          }
+        }
+      };
+
+      updateHud();
+      spawnBalloon();
+      spawnBalloon();
+
+      gameIntervalId = setInterval(() => {
+        if (activeGame !== 'balloon' || gameState.done) return;
+        gameState.timeLeft--;
+        updateHud();
+        if (gameState.timeLeft <= 0) finishBalloon(false);
+      }, 1000);
+
+      const tick = (now) => {
+        if (activeGame !== 'balloon' || gameState.done) return;
+        const dt = Math.min(0.08, (now - gameState.lastTime) / 1000);
+        gameState.lastTime = now;
+        if (now - gameState.lastSpawn >= cfg.spawnMs) {
+          spawnBalloon();
+          gameState.lastSpawn = now;
+        }
+        for (let i = gameState.balloons.length - 1; i >= 0; i--) {
+          const b = gameState.balloons[i];
+          b.y -= b.speed * dt;
+          b.el.style.top = `${b.y}px`;
+          if (b.y < -120) {
+            b.el.remove();
+            gameState.balloons.splice(i, 1);
+          }
+        }
+        gameRafId = requestAnimationFrame(tick);
+      };
+      gameRafId = requestAnimationFrame(tick);
+    }
+
+    document.getElementById('gInput').addEventListener('input', (e) => {
+      if (gameState && typeof gameState.onInput === 'function') {
+        gameState.onInput(e.target.value);
+      }
+    });
+    document.getElementById('gArena').addEventListener('click', () => {
+      if (activeGame) document.getElementById('gInput').focus();
+    });
+    document.getElementById('gBtnExit').addEventListener('click', closeGameOverlay);
+    document.getElementById('gBtnRestart').addEventListener('click', () => {
+      if (activeGame) startGameStage(activeGame, activeStage);
+    });
+    document.getElementById('gBtnSound').addEventListener('click', (e) => {
+      soundOn = !soundOn;
+      e.target.textContent = soundOn ? '🔊 เสียง' : '🔇 ปิดเสียง';
+      document.getElementById('btnSound').textContent = soundOn ? '🔊 เสียง: เปิด' : '🔇 เสียง: ปิด';
+      document.getElementById('gInput').focus();
+    });
+
     // ===== INIT =====
     loadStudentProfile();
     buildKeyboard();
+    renderGamesHub();
     startLesson(LESSONS[0].text);
     renderQuiz1();
     resetT2();
