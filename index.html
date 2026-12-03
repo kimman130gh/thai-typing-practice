@@ -1,0 +1,1393 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ฝึกพิมพ์สัมผัสภาษาไทย — แป้นพิมพ์เกษมณี (โรงเรียนแม่ต๋ำตาดควันวิทยาคม)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --navy: #0f2a55;
+      --blue: #2563eb;
+      --green: #16a34a;
+      --red: #dc2626;
+      --amber: #d97706;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      /* Finger zone colors */
+      --f-lp: #fecaca; --f-lp-b: #ef4444; /* ก้อยซ้าย */
+      --f-lr: #fed7aa; --f-lr-b: #f97316; /* นางซ้าย */
+      --f-lm: #fef08a; --f-lm-b: #eab308; /* กลางซ้าย */
+      --f-li: #bbf7d0; --f-li-b: #22c55e; /* ชี้ซ้าย */
+      --f-ri: #bfdbfe; --f-ri-b: #3b82f6; /* ชี้ขวา */
+      --f-rm: #ddd6fe; --f-rm-b: #8b5cf6; /* กลางขวา */
+      --f-rr: #fbcfe8; --f-rr-b: #ec4899; /* นางขวา */
+      --f-rp: #e2e8f0; --f-rp-b: #64748b; /* ก้อยขวา */
+      --f-th: #cbd5e1; --f-th-b: #475569; /* โป้ง */
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Sarabun', 'TH SarabunPSK', 'Segoe UI', Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      background: linear-gradient(135deg, #0f2a55 0%, #1d4ed8 100%);
+      color: #fff;
+      padding: 14px 20px;
+      box-shadow: 0 4px 16px rgba(15, 42, 85, 0.2);
+    }
+    .header-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: 0.2px; }
+    .brand p { margin: 2px 0 0; font-size: 13px; color: #dbeafe; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .controls input[type="text"] {
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      font-size: 13px;
+      width: 170px;
+      outline: none;
+    }
+    .controls input::placeholder { color: #bfdbfe; }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.1s, opacity 0.15s, background 0.15s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-ghost { background: rgba(255,255,255,0.16); color: #fff; }
+    .btn-ghost:hover { background: rgba(255,255,255,0.26); }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-green:hover { background: #15803d; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #f8fafc; }
+
+    main {
+      max-width: 1060px;
+      margin: 18px auto 36px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Lesson pills */
+    .lesson-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .lesson-pill {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 14px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+    .lesson-pill:hover { border-color: #93c5fd; }
+    .lesson-pill.active {
+      border-color: var(--blue);
+      background: #eff6ff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.15);
+    }
+    .lesson-pill .lp-title { font-size: 13px; font-weight: 800; color: var(--navy); }
+    .lesson-pill .lp-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .lesson-pill .lp-stars { font-size: 11px; color: #f59e0b; font-weight: 700; }
+
+    /* Stats strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 680px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+    }
+    .stat-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .stat-val { font-size: 26px; font-weight: 800; color: var(--navy); line-height: 1.2; margin-top: 2px; }
+    .stat-unit { font-size: 12px; font-weight: 600; color: var(--muted); }
+
+    /* Typing Stage */
+    .stage-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 22px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      position: relative;
+    }
+    .stage-card.focused { border-color: var(--blue); }
+    .stage-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .finger-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      background: #eff6ff;
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #10b981);
+      transition: width 0.15s ease;
+    }
+    .prompt-box {
+      font-size: 30px;
+      line-height: 1.9;
+      letter-spacing: 0.6px;
+      padding: 16px 18px;
+      background: #f8fafc;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      min-height: 112px;
+      user-select: none;
+      cursor: text;
+      word-break: break-word;
+    }
+    .ch-done { color: #15803d; background: #dcfce7; border-radius: 4px; }
+    .ch-cur {
+      color: #fff;
+      background: #2563eb;
+      border-radius: 6px;
+      padding: 0 3px;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+    }
+    .ch-err {
+      color: #fff !important;
+      background: #dc2626 !important;
+      animation: shake 0.22s linear;
+    }
+    .ch-todo { color: #334155; }
+    .space-mark {
+      display: inline-block;
+      min-width: 14px;
+      text-align: center;
+      opacity: 0.55;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-3px); }
+      75% { transform: translateX(3px); }
+    }
+    .hidden-input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+      width: 1px;
+      height: 1px;
+    }
+    .lang-warn {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      font-size: 13px;
+      font-weight: 700;
+      display: none;
+    }
+    .lang-warn.show { display: block; }
+
+    /* Visual Kedmanee Keyboard */
+    .kb-card {
+      background: #0f172a;
+      border-radius: 20px;
+      padding: 14px 16px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.22);
+      overflow-x: auto;
+    }
+    .kb-wrap { min-width: 780px; display: flex; flex-direction: column; gap: 6px; }
+    .kb-row { display: flex; gap: 5px; justify-content: center; }
+    .key {
+      height: 52px;
+      min-width: 50px;
+      flex: 1;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 4px 7px;
+      position: relative;
+      transition: transform 0.08s, box-shadow 0.12s, background 0.12s;
+      user-select: none;
+    }
+    .key .k-shift { font-size: 11px; color: #64748b; text-align: right; line-height: 1; }
+    .key .k-main { font-size: 17px; font-weight: 800; color: #0f172a; line-height: 1.1; }
+    .key.home-bump::after {
+      content: "";
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 3px;
+      border-radius: 2px;
+      background: #0f172a;
+    }
+    .key.w-15 { flex: 1.5; }
+    .key.w-18 { flex: 1.85; }
+    .key.w-22 { flex: 2.3; }
+    .key.w-space { flex: 6.5; align-items: center; justify-content: center; }
+
+    /* Finger coloring */
+    .key.f-lp { background: var(--f-lp); border-color: var(--f-lp-b); }
+    .key.f-lr { background: var(--f-lr); border-color: var(--f-lr-b); }
+    .key.f-lm { background: var(--f-lm); border-color: var(--f-lm-b); }
+    .key.f-li { background: var(--f-li); border-color: var(--f-li-b); }
+    .key.f-ri { background: var(--f-ri); border-color: var(--f-ri-b); }
+    .key.f-rm { background: var(--f-rm); border-color: var(--f-rm-b); }
+    .key.f-rr { background: var(--f-rr); border-color: var(--f-rr-b); }
+    .key.f-rp { background: var(--f-rp); border-color: var(--f-rp-b); }
+    .key.f-th { background: var(--f-th); border-color: var(--f-th-b); }
+
+    .key.target {
+      background: #2563eb !important;
+      border-color: #93c5fd !important;
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.55);
+    }
+    .key.target .k-main, .key.target .k-shift { color: #ffffff !important; }
+    .key.target.home-bump::after { background: #fff; }
+    .key.hit-ok { background: #16a34a !important; border-color: #86efac !important; transform: scale(0.95); }
+    .key.hit-ok .k-main, .key.hit-ok .k-shift { color: #fff !important; }
+    .key.hit-err { background: #dc2626 !important; border-color: #fca5a5 !important; }
+    .key.hit-err .k-main, .key.hit-err .k-shift { color: #fff !important; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 10px;
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+
+    /* Custom text panel */
+    .custom-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: none;
+    }
+    .custom-box.show { display: block; }
+    .custom-box textarea {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      padding: 10px;
+      font-family: inherit;
+      font-size: 15px;
+      margin-top: 6px;
+    }
+
+    /* Result Modal */
+    .result-banner {
+      display: none;
+      background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+      border: 2px solid #22c55e;
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+    }
+    .result-banner.show { display: block; }
+    .result-stars { font-size: 34px; letter-spacing: 6px; }
+    .result-banner h2 { margin: 6px 0 4px; color: #14532d; }
+    .result-banner p { margin: 0 0 14px; color: #334155; font-size: 15px; }
+
+    /* Mode Tabs & Quizzes */
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 8px;
+      border-radius: 16px;
+    }
+    .mode-tab {
+      flex: 1;
+      min-width: 190px;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      background: transparent;
+      color: var(--muted);
+      transition: all 0.15s;
+    }
+    .mode-tab:hover { background: #f1f5f9; color: var(--navy); }
+    .mode-tab.active {
+      background: linear-gradient(135deg, #0f2a55, #1d4ed8);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(29, 78, 216, 0.25);
+    }
+    .view-panel { display: none; flex-direction: column; gap: 14px; }
+    .view-panel.active { display: flex; }
+
+    .quiz-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 20px;
+    }
+    .q-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #f8fafc;
+    }
+    .q-title { font-size: 15px; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+    .q-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      margin-bottom: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .q-opt:hover { border-color: var(--blue); background: #eff6ff; }
+    .q-opt.opt-correct { border-color: var(--green); background: #dcfce7; font-weight: 700; }
+    .q-opt.opt-wrong { border-color: var(--red); background: #fee2e2; }
+    .q-exp {
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #ecfdf5;
+      color: #14532d;
+      font-size: 13px;
+    }
+    .timed-textarea {
+      width: 100%;
+      min-height: 120px;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 14px;
+      font-family: inherit;
+      font-size: 20px;
+      line-height: 1.7;
+      outline: none;
+    }
+    .timed-textarea:focus { border-color: var(--blue); }
+
+    /* Official A4 Print Report (TH SarabunPSK 16pt) */
+    .print-sheet { display: none; }
+    @media print {
+      @page { size: A4 portrait; margin: 18mm 18mm 18mm 22mm; }
+      body { background: #fff !important; }
+      .no-print { display: none !important; }
+      .print-sheet {
+        display: block !important;
+        font-family: 'TH SarabunPSK', 'THSarabunPSK', 'Sarabun', serif !important;
+        font-size: 16pt !important;
+        line-height: 1.5;
+        color: #000;
+      }
+      .print-sheet h1 { font-size: 20pt; text-align: center; margin: 0; }
+      .print-sheet h2 { font-size: 18pt; text-align: center; margin: 4px 0 14px; }
+      .print-sheet table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 12px;
+        font-family: 'TH SarabunPSK', 'THSarabunPSK', serif !important;
+        font-size: 16pt !important;
+      }
+      .print-sheet th, .print-sheet td {
+        border: 1px solid #000;
+        padding: 6px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print">
+    <header>
+      <div class="header-inner">
+        <div class="brand">
+          <h1>ฝึกพิมพ์สัมผัสภาษาไทย &amp; โปรแกรมประมวลผลคำ</h1>
+          <p>สื่อวิชาการใช้งานโปรแกรมสำนักงาน (MS Word) • แป้นพิมพ์เกษมณี • โรงเรียนแม่ต๋ำตาดควันวิทยาคม</p>
+        </div>
+        <div class="controls">
+          <input type="text" id="studentName" placeholder="ชื่อ-สกุล / ชั้นห้อง (เช่น ด.ช.กิตติ ม.1/1)" />
+          <button class="btn btn-ghost" id="btnSound">🔊 เสียง: เปิด</button>
+          <button class="btn btn-ghost" id="btnCustom">✏️ วางโจทย์เอง</button>
+          <button class="btn btn-ghost" id="btnPrint">🖨️ พิมพ์ใบผล (A4)</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Mode Navigation Tabs -->
+      <div class="mode-tabs">
+        <button class="mode-tab active" data-tab="practice">⌨️ ฝึกพิมพ์สัมผัส 6 ด่าน</button>
+        <button class="mode-tab" data-tab="quiz1">📝 แบบทดสอบชุดที่ 1 : ความรู้แป้นพิมพ์ &amp; Word (10 ข้อ)</button>
+        <button class="mode-tab" data-tab="quiz2">⏱️ แบบทดสอบชุดที่ 2 : สอบภาคปฏิบัติจับเวลา 60 วิ</button>
+      </div>
+
+      <!-- VIEW 1: PRACTICE -->
+      <div class="view-panel active" id="panel-practice">
+      <!-- Lesson Selector -->
+      <div class="lesson-bar" id="lessonBar"></div>
+
+      <!-- Custom Teacher Text -->
+      <div class="custom-box" id="customBox">
+        <strong>โหมดครูวางโจทย์ฝึกพิมพ์เอง (ภาษาไทย):</strong>
+        <textarea id="customText" rows="2" placeholder="พิมพ์หรือวางข้อความภาษาไทยที่ต้องการให้นักเรียนฝึกพิมพ์...">ฟหกด่าสว ฟหกด่าสว เทคโนโลยีช่วยแก้ปัญหาและอำนวยความสะดวกในชีวิตประจำวัน</textarea>
+        <div style="margin-top:8px; display:flex; gap:8px;">
+          <button class="btn btn-primary" id="btnApplyCustom">เริ่มฝึกด้วยข้อความนี้</button>
+          <button class="btn btn-outline" id="btnCloseCustom">ปิด</button>
+        </div>
+      </div>
+
+      <!-- Live Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">ความเร็ว (WPM)</span>
+          <span class="stat-val" id="statWpm">0 <span class="stat-unit">คำ/นาที</span></span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">ความแม่นยำ (Accuracy)</span>
+          <span class="stat-val" id="statAcc">100 <span class="stat-unit">%</span></span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">เวลาที่ใช้</span>
+          <span class="stat-val" id="statTime">00:00</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">พิมพ์ผิด</span>
+          <span class="stat-val" id="statErr">0 <span class="stat-unit">ครั้ง</span></span>
+        </div>
+      </div>
+
+      <!-- Result Banner -->
+      <div class="result-banner" id="resultBanner">
+        <div class="result-stars" id="resStars">⭐⭐⭐</div>
+        <h2 id="resTitle">ยอดเยี่ยม! ผ่านด่านเรียบร้อยแล้ว</h2>
+        <p id="resDetail"></p>
+        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-outline" id="btnRetry">🔄 ฝึกด่านนี้อีกครั้ง</button>
+          <button class="btn btn-green" id="btnNextLesson">➡️ ไปด่านถัดไป</button>
+          <button class="btn btn-primary" id="btnPrintResult">🖨️ พิมพ์ใบรายงานผล (A4)</button>
+        </div>
+      </div>
+
+      <!-- Typing Prompt Stage -->
+      <div class="stage-card" id="stageCard">
+        <div class="stage-top">
+          <div class="finger-badge" id="fingerHint">วางนิ้วบนแป้นเหย้า (ฟ ห ก ด | ่ า ส ว) แล้วเริ่มพิมพ์ได้เลย</div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-outline" id="btnRestart">🔄 เริ่มใหม่ (Esc)</button>
+          </div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="prompt-box" id="promptBox" title="คลิกที่นี่เพื่อเริ่มพิมพ์"></div>
+        <input type="text" class="hidden-input" id="typingInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+        <div class="lang-warn" id="langWarn">
+          ⚠️ ตรวจพบว่าแป้นพิมพ์ยังเป็นภาษาอังกฤษ! กรุณากดเปลี่ยนภาษาเป็น <strong>ไทย (TH)</strong> (ปุ่ม ~ หรือ Alt+Shift / Win+Space) แล้วพิมพ์ต่อ
+        </div>
+      </div>
+
+      <!-- Kedmanee Visual Keyboard -->
+      <div class="kb-card">
+        <div class="kb-wrap" id="keyboardWrap"></div>
+        <div class="legend">
+          <span><i class="dot" style="background:var(--f-lp)"></i> ก้อยซ้าย</span>
+          <span><i class="dot" style="background:var(--f-lr)"></i> นางซ้าย</span>
+          <span><i class="dot" style="background:var(--f-lm)"></i> กลางซ้าย</span>
+          <span><i class="dot" style="background:var(--f-li)"></i> ชี้ซ้าย (ปุ่มนูน ด)</span>
+          <span><i class="dot" style="background:var(--f-ri)"></i> ชี้ขวา (ปุ่มนูน ่)</span>
+          <span><i class="dot" style="background:var(--f-rm)"></i> กลางขวา</span>
+          <span><i class="dot" style="background:var(--f-rr)"></i> นางขวา</span>
+          <span><i class="dot" style="background:var(--f-rp)"></i> ก้อยขวา</span>
+          <span><i class="dot" style="background:var(--f-th)"></i> นิ้วโป้ง (เว้นวรรค)</span>
+        </div>
+      </div>
+      </div><!-- /panel-practice -->
+
+      <!-- VIEW 2: QUIZ 1 (10 Multiple-Choice Questions on Thai Typing & Word Processing) -->
+      <div class="view-panel" id="panel-quiz1">
+        <div class="quiz-card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+            <div>
+              <h2 style="margin:0; font-size:18px; color:var(--navy);">แบบทดสอบชุดที่ 1 : การพิมพ์สัมผัสภาษาไทย &amp; โปรแกรมประมวลผลคำ (10 ข้อ)</h2>
+              <p style="margin:4px 0 0; font-size:13px; color:var(--muted);">เลือกคำตอบที่ถูกต้องที่สุด เกณฑ์ผ่าน 8/10 ข้อ (สลับตัวเลือกอัตโนมัติ ตรวจทันที)</p>
+            </div>
+            <div id="q1Badge" style="font-size:14px; font-weight:800; color:var(--blue);"></div>
+          </div>
+          <div id="quiz1Container"></div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center; margin-top:14px;">
+            <span id="q1Status" style="font-size:13px; color:var(--muted);">ตอบให้ครบทั้ง 10 ข้อแล้วกดส่งคำตอบ</span>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-outline" id="btnResetQ1">🔄 ทำใหม่ (สลับตัวเลือก)</button>
+              <button class="btn btn-primary" id="btnSubmitQ1">✅ ส่งคำตอบตรวจคะแนน</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 3: QUIZ 2 (60-Second Practical Timed Typing Exam for Office/Word Processing) -->
+      <div class="view-panel" id="panel-quiz2">
+        <div class="quiz-card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+            <div>
+              <h2 style="margin:0; font-size:18px; color:var(--navy);">แบบทดสอบชุดที่ 2 : สอบภาคปฏิบัติจับเวลาพิมพ์เอกสาร 60 วินาที</h2>
+              <p style="margin:4px 0 0; font-size:13px; color:var(--muted);">พิมพ์ข้อความเอกสารสำนักงานด้านล่างให้เร็วและแม่นยำที่สุดภายใน 60 วินาที (เกณฑ์ผ่าน ≥ 15 คำ/นาที และแม่นยำ ≥ 85%)</p>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <span id="t2Clock" style="font-size:24px; font-weight:800; color:var(--red); background:#fee2e2; padding:4px 14px; border-radius:12px;">60 วิ</span>
+              <button class="btn btn-outline" id="btnResetT2">🔄 เริ่มสอบใหม่</button>
+            </div>
+          </div>
+
+          <div class="prompt-box" id="t2Prompt" style="font-size:22px; line-height:1.8; margin-bottom:12px;"></div>
+          <textarea class="timed-textarea" id="t2Input" placeholder="คลิกที่นี่แล้วเริ่มพิมพ์ข้อความด้านบน นาฬิกา 60 วินาทีจะเริ่มจับเวลาทันทีเมื่อพิมพ์ตัวแรก..."></textarea>
+
+          <div class="stats-grid" style="margin-top:12px;">
+            <div class="stat-card"><span class="stat-label">ความเร็วสุทธิ (WPM)</span><span class="stat-val" id="t2Wpm">0 <span class="stat-unit">คำ/นาที</span></span></div>
+            <div class="stat-card"><span class="stat-label">ความแม่นยำ</span><span class="stat-val" id="t2Acc">100 <span class="stat-unit">%</span></span></div>
+            <div class="stat-card"><span class="stat-label">พิมพ์ถูกต้อง</span><span class="stat-val" id="t2Correct">0 <span class="stat-unit">ตัวอักษร</span></span></div>
+            <div class="stat-card"><span class="stat-label">ผลการประเมิน</span><span class="stat-val" id="t2Grade" style="font-size:20px;">รอเริ่มสอบ</span></div>
+          </div>
+          <div style="margin-top:12px; display:flex; justify-content:flex-end; gap:8px;">
+            <button class="btn btn-green" id="btnFinishT2">🏁 ส่งผลการสอบปฏิบัติ</button>
+            <button class="btn btn-primary" id="btnPrintT2">🖨️ พิมพ์ใบรายงานผลรวม (A4)</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Official A4 Print Report (TH SarabunPSK 16pt) -->
+  <div class="print-sheet" id="printSheet">
+    <h1>โรงเรียนแม่ต๋ำตาดควันวิทยาคม อำเภอพญาเม็งราย จังหวัดเชียงราย</h1>
+    <h2>ใบรายงานผลการฝึกพิมพ์สัมผัสภาษาไทย (แป้นพิมพ์เกษมณี)</h2>
+    <p>
+      <strong>ชื่อ-สกุล / ชั้นห้อง:</strong> <span id="pName">...........................................................</span>
+      &nbsp;&nbsp;&nbsp;
+      <strong>วันที่ฝึก:</strong> <span id="pDate"></span>
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th style="text-align:left;">ด่านการฝึกพิมพ์</th>
+          <th style="text-align:center;">ความเร็ว (คำ/นาที)</th>
+          <th style="text-align:center;">ความแม่นยำ (%)</th>
+          <th style="text-align:center;">ระดับผลงาน</th>
+        </tr>
+      </thead>
+      <tbody id="pTableBody"></tbody>
+    </table>
+    <h2 style="margin-top:18px; text-align:left; font-size:17pt;">ผลการทดสอบวัดผล 2 ชุด (วิชาการใช้งานโปรแกรมสำนักงาน / ประมวลผลคำ)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="text-align:left;">ชุดแบบทดสอบ</th>
+          <th style="text-align:center;">คะแนน / ผลลัพธ์</th>
+          <th style="text-align:center;">สรุปผล</th>
+        </tr>
+      </thead>
+      <tbody id="pQuizBody"></tbody>
+    </table>
+    <p style="margin-top:28px; text-align:right;">
+      ลงชื่อ .................................................... ครูผู้สอน<br />
+      (นายนิรุด ไชยเกษม)
+    </p>
+  </div>
+
+  <script>
+    const LESSONS = [
+      {
+        id: 'L1',
+        title: 'ด่าน 1 : แป้นเหย้า (Home Row)',
+        sub: 'ฟ ห ก ด ่ า ส ว',
+        text: 'ฟหกด ่าสว ฟหกด ่าสว กา สาก หาว ดาว ฟาก ด่า สาด กาด หก ดก สด ฝาก กว่า หว่า สวาด ฟหกด ่าสว'
+      },
+      {
+        id: 'L2',
+        title: 'ด่าน 2 : แป้นเหย้าขยายนิ้วชี้',
+        sub: 'ฟ ห ก ด เ ้ ่ า ส ว ง',
+        text: 'เก่ง เด่น เสา เหา เดา เก้า เฝ้า ก้าง ห่าง สว่าง เกด เฟด เศษ กางเกง เด็กเก่ง หัดพิมพ์เก่ง ฟหกดเ้่าสวง'
+      },
+      {
+        id: 'L3',
+        title: 'ด่าน 3 : แถวบน (Top Row)',
+        sub: 'ๆ ไ ำ พ ะ ั ี ร น ย บ ล',
+        text: 'ไป นำ พา รัก เรียน นอน ยิ้ม บิน ลม ดี สี ไทย พัน นับ รับ ลับ ไพเราะ รีบเรียน น่ารัก ใบไม้ ไกลบ้าน'
+      },
+      {
+        id: 'L4',
+        title: 'ด่าน 4 : แถวล่าง (Bottom Row)',
+        sub: 'ผ ป แ อ ิ ื ท ม ใ ฝ',
+        text: 'ผา ปลา แม่ อ่าน ดิน มือ ทำ ใจ ฝัน ฝนตก ป่าไม้ แปรงฟัน อิ่มใจ ทะเล มะม่วง ใบบัว ฝึกฝน แบ่งปัน'
+      },
+      {
+        id: 'L5',
+        title: 'ด่าน 5 : คำศัพท์เทคโนโลยี ม.1',
+        sub: 'วิทยาการคำนวณ & ออกแบบฯ',
+        text: 'เทคโนโลยี ผังงาน อัลกอริทึม ตัวแปร การวนซ้ำ แป้นเหย้า คอมพิวเตอร์ เซนเซอร์ วงจรไฟฟ้า รหัสผ่านปลอดภัย'
+      },
+      {
+        id: 'L6',
+        title: 'ด่าน 6 : พิมพ์ประโยคจริง (ทดสอบ WPM)',
+        sub: 'ฝึกพิมพ์สัมผัสต่อเนื่อง',
+        text: 'การวางนิ้วบนแป้นเหย้าอย่างถูกต้องช่วยให้พิมพ์งานได้รวดเร็วและแม่นยำ นักเรียนควรฝึกพิมพ์วันละสิบนาทีโดยไม่ก้มมองแป้นพิมพ์'
+      }
+    ];
+
+    // Kedmanee Layout rows: [baseChar, shiftChar, fingerClass, fingerName, widthClass?, homeBump?]
+    const KB_ROWS = [
+      [
+        ['_', '%', 'f-lp', 'นิ้วก้อยซ้าย'],
+        ['ๅ', '+', 'f-lp', 'นิ้วก้อยซ้าย'],
+        ['/', '๑', 'f-lr', 'นิ้วนางซ้าย'],
+        ['-', '๒', 'f-lm', 'นิ้วกลางซ้าย'],
+        ['ภ', '๓', 'f-li', 'นิ้วชี้ซ้าย'],
+        ['ถ', '๔', 'f-li', 'นิ้วชี้ซ้าย'],
+        ['ุ', 'ู', 'f-ri', 'นิ้วชี้ขวา'],
+        ['ึ', '฿', 'f-ri', 'นิ้วชี้ขวา'],
+        ['ค', '๕', 'f-rm', 'นิ้วกลางขวา'],
+        ['ต', '๖', 'f-rr', 'นิ้วนางขวา'],
+        ['จ', '๗', 'f-rp', 'นิ้วก้อยขวา'],
+        ['ข', '๘', 'f-rp', 'นิ้วก้อยขวา'],
+        ['ช', '๙', 'f-rp', 'นิ้วก้อยขวา'],
+        ['⌫', '', 'f-rp', 'นิ้วก้อยขวา', 'w-15']
+      ],
+      [
+        ['Tab', '', 'f-lp', 'นิ้วก้อยซ้าย', 'w-15'],
+        ['ๆ', '๐', 'f-lp', 'นิ้วก้อยซ้าย'],
+        ['ไ', '"', 'f-lr', 'นิ้วนางซ้าย'],
+        ['ำ', 'ฎ', 'f-lm', 'นิ้วกลางซ้าย'],
+        ['พ', 'ฑ', 'f-li', 'นิ้วชี้ซ้าย'],
+        ['ะ', 'ธ', 'f-li', 'นิ้วชี้ซ้าย'],
+        ['ั', 'ํ', 'f-ri', 'นิ้วชี้ขวา'],
+        ['ี', '๊', 'f-ri', 'นิ้วชี้ขวา'],
+        ['ร', 'ณ', 'f-rm', 'นิ้วกลางขวา'],
+        ['น', 'ฯ', 'f-rr', 'นิ้วนางขวา'],
+        ['ย', 'ญ', 'f-rp', 'นิ้วก้อยขวา'],
+        ['บ', 'ฐ', 'f-rp', 'นิ้วก้อยขวา'],
+        ['ล', ',', 'f-rp', 'นิ้วก้อยขวา'],
+        ['ฃ', 'ฅ', 'f-rp', 'นิ้วก้อยขวา']
+      ],
+      [
+        ['Caps', '', 'f-lp', 'นิ้วก้อยซ้าย', 'w-18'],
+        ['ฟ', 'ฤ', 'f-lp', 'นิ้วก้อยซ้าย (แป้นเหย้า)'],
+        ['ห', 'ฆ', 'f-lr', 'นิ้วนางซ้าย (แป้นเหย้า)'],
+        ['ก', 'ฏ', 'f-lm', 'นิ้วกลางซ้าย (แป้นเหย้า)'],
+        ['ด', 'โ', 'f-li', 'นิ้วชี้ซ้าย (แป้นเหย้า ปุ่มนูน)', '', true],
+        ['เ', 'ฌ', 'f-li', 'นิ้วชี้ซ้าย'],
+        ['้', '็', 'f-ri', 'นิ้วชี้ขวา'],
+        ['่', '๋', 'f-ri', 'นิ้วชี้ขวา (แป้นเหย้า ปุ่มนูน)', '', true],
+        ['า', 'ษ', 'f-rm', 'นิ้วกลางขวา (แป้นเหย้า)'],
+        ['ส', 'ศ', 'f-rr', 'นิ้วนางขวา (แป้นเหย้า)'],
+        ['ว', 'ซ', 'f-rp', 'นิ้วก้อยขวา (แป้นเหย้า)'],
+        ['ง', '.', 'f-rp', 'นิ้วก้อยขวา'],
+        ['Enter', '', 'f-rp', 'นิ้วก้อยขวา', 'w-18']
+      ],
+      [
+        ['Shift ซ้าย', '', 'f-lp', 'นิ้วก้อยซ้าย (กดค้าง Shift)', 'w-22'],
+        ['ผ', '(', 'f-lp', 'นิ้วก้อยซ้าย'],
+        ['ป', ')', 'f-lr', 'นิ้วนางซ้าย'],
+        ['แ', 'ฉ', 'f-lm', 'นิ้วกลางซ้าย'],
+        ['อ', 'ฮ', 'f-li', 'นิ้วชี้ซ้าย'],
+        ['ิ', 'ฺ', 'f-li', 'นิ้วชี้ซ้าย'],
+        ['ื', '์', 'f-ri', 'นิ้วชี้ขวา'],
+        ['ท', '?', 'f-ri', 'นิ้วชี้ขวา'],
+        ['ม', 'ฒ', 'f-rm', 'นิ้วกลางขวา'],
+        ['ใ', 'ฬ', 'f-rr', 'นิ้วนางขวา'],
+        ['ฝ', 'ฦ', 'f-rp', 'นิ้วก้อยขวา'],
+        ['Shift ขวา', '', 'f-rp', 'นิ้วก้อยขวา (กดค้าง Shift)', 'w-22']
+      ],
+      [
+        [' ', '', 'f-th', 'นิ้วหัวแม่มือ (Spacebar)', 'w-space']
+      ]
+    ];
+
+    // Lookup map char -> { el, needShift, fingerName, shiftSide }
+    const charKeyMap = new Map();
+    let shiftLeftEl = null;
+    let shiftRightEl = null;
+
+    function buildKeyboard() {
+      const wrap = document.getElementById('keyboardWrap');
+      wrap.innerHTML = '';
+      KB_ROWS.forEach((row) => {
+        const rowEl = document.createElement('div');
+        rowEl.className = 'kb-row';
+        row.forEach(([base, shift, fClass, fName, wClass, bump]) => {
+          const el = document.createElement('div');
+          el.className = `key ${fClass} ${wClass || ''} ${bump ? 'home-bump' : ''}`;
+          if (base === ' ') {
+            el.innerHTML = `<span class="k-main" style="font-size:13px;">เว้นวรรค (Spacebar)</span>`;
+          } else {
+            el.innerHTML = `<span class="k-shift">${shift || ''}</span><span class="k-main">${base}</span>`;
+          }
+          rowEl.appendChild(el);
+          if (base === 'Shift ซ้าย') shiftLeftEl = el;
+          if (base === 'Shift ขวา') shiftRightEl = el;
+
+          const isLeftHand = fClass.startsWith('f-l');
+          if (base.length === 1) {
+            charKeyMap.set(base, { el, needShift: false, fingerName: fName, shiftSide: isLeftHand ? 'right' : 'left' });
+          }
+          if (shift && shift.length === 1) {
+            charKeyMap.set(shift, { el, needShift: true, fingerName: fName, shiftSide: isLeftHand ? 'right' : 'left' });
+          }
+        });
+        wrap.appendChild(rowEl);
+      });
+    }
+
+    // Audio synthesizer (Web Audio API — zero external mp3 files)
+    let soundOn = true;
+    let audioCtx = null;
+    function playTone(ok) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = ok ? 'sine' : 'triangle';
+        osc.frequency.value = ok ? 680 : 210;
+        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (ok ? 0.05 : 0.14));
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + (ok ? 0.06 : 0.15));
+      } catch (_) {}
+    }
+
+    // State
+    let currentLessonIdx = 0;
+    let targetChars = [];
+    let cursor = 0;
+    let errors = 0;
+    let totalPresses = 0;
+    let startTime = null;
+    let timerId = null;
+    let finished = false;
+    let customMode = false;
+
+    const STORAGE_KEY = 'maetamwit_thai_typing_best_v1';
+    function loadBest() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { return {}; }
+    }
+    function saveBest(lessonId, wpm, acc, stars) {
+      const data = loadBest();
+      const prev = data[lessonId];
+      if (!prev || wpm > prev.wpm || (wpm === prev.wpm && acc > prev.acc)) {
+        data[lessonId] = { wpm, acc, stars };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      }
+    }
+
+    function renderLessonBar() {
+      const bar = document.getElementById('lessonBar');
+      const best = loadBest();
+      bar.innerHTML = '';
+      LESSONS.forEach((l, idx) => {
+        const b = best[l.id];
+        const btn = document.createElement('button');
+        btn.className = `lesson-pill ${!customMode && idx === currentLessonIdx ? 'active' : ''}`;
+        btn.innerHTML = `
+          <div class="lp-title">${l.title}</div>
+          <div class="lp-sub">${l.sub}</div>
+          ${b ? `<div class="lp-stars">${'⭐'.repeat(b.stars)} สูงสุด ${b.wpm} WPM (${b.acc}%)</div>` : ''}
+        `;
+        btn.onclick = () => {
+          customMode = false;
+          currentLessonIdx = idx;
+          startLesson(l.text);
+        };
+        bar.appendChild(btn);
+      });
+    }
+
+    function startLesson(text) {
+      clearInterval(timerId);
+      targetChars = Array.from(text.trim().replace(/\s+/g, ' '));
+      cursor = 0;
+      errors = 0;
+      totalPresses = 0;
+      startTime = null;
+      finished = false;
+      document.getElementById('resultBanner').classList.remove('show');
+      document.getElementById('langWarn').classList.remove('show');
+      renderLessonBar();
+      renderPrompt();
+      updateStats();
+      highlightNextKey();
+      focusTyping();
+    }
+
+    function renderPrompt(flashError = false) {
+      const box = document.getElementById('promptBox');
+      let html = '';
+      for (let i = 0; i < targetChars.length; i++) {
+        const ch = targetChars[i];
+        const disp = ch === ' ' ? '<span class="space-mark">␣</span>' : ch;
+        if (i < cursor) html += `<span class="ch-done">${disp}</span>`;
+        else if (i === cursor) html += `<span class="ch-cur ${flashError ? 'ch-err' : ''}">${disp}</span>`;
+        else html += `<span class="ch-todo">${disp}</span>`;
+      }
+      box.innerHTML = html;
+      const pct = targetChars.length ? Math.round((cursor / targetChars.length) * 100) : 0;
+      document.getElementById('progressFill').style.width = pct + '%';
+    }
+
+    function highlightNextKey() {
+      document.querySelectorAll('.key.target').forEach((el) => el.classList.remove('target'));
+      const hint = document.getElementById('fingerHint');
+      if (cursor >= targetChars.length) {
+        hint.textContent = '🎉 พิมพ์ครบทั้งหมดแล้ว!';
+        return;
+      }
+      const ch = targetChars[cursor];
+      const info = charKeyMap.get(ch);
+      if (info) {
+        info.el.classList.add('target');
+        if (info.needShift) {
+          (info.shiftSide === 'left' ? shiftLeftEl : shiftRightEl)?.classList.add('target');
+        }
+        const labelChar = ch === ' ' ? 'เว้นวรรค (Spacebar)' : `「 ${ch} 」`;
+        hint.textContent = `ตัวถัดไป: ${labelChar} — ใช้ ${info.fingerName}${info.needShift ? ' + กด Shift ค้าง' : ''}`;
+      } else {
+        hint.textContent = `ตัวถัดไป: 「 ${ch} 」`;
+      }
+    }
+
+    function flashKey(el, ok) {
+      if (!el) return;
+      const cls = ok ? 'hit-ok' : 'hit-err';
+      el.classList.add(cls);
+      setTimeout(() => el.classList.remove(cls), 160);
+    }
+
+    function updateStats() {
+      const elapsedSec = startTime ? Math.max(1, (Date.now() - startTime) / 1000) : 0;
+      const mins = elapsedSec / 60;
+      // Standard Thai typing: ~5 characters = 1 word
+      const wpm = mins > 0 ? Math.round((cursor / 5) / mins) : 0;
+      const acc = totalPresses > 0 ? Math.max(0, Math.round(((totalPresses - errors) / totalPresses) * 100)) : 100;
+      const mm = String(Math.floor(elapsedSec / 60)).padStart(2, '0');
+      const ss = String(Math.floor(elapsedSec % 60)).padStart(2, '0');
+      document.getElementById('statWpm').innerHTML = `${wpm} <span class="stat-unit">คำ/นาที</span>`;
+      document.getElementById('statAcc').innerHTML = `${acc} <span class="stat-unit">%</span>`;
+      document.getElementById('statTime').textContent = `${mm}:${ss}`;
+      document.getElementById('statErr').innerHTML = `${errors} <span class="stat-unit">ครั้ง</span>`;
+      return { wpm, acc, elapsedSec };
+    }
+
+    function completeLesson() {
+      finished = true;
+      clearInterval(timerId);
+      const { wpm, acc } = updateStats();
+      const stars = acc >= 95 && wpm >= 18 ? 3 : acc >= 85 ? 2 : 1;
+      if (!customMode) {
+        saveBest(LESSONS[currentLessonIdx].id, wpm, acc, stars);
+        renderLessonBar();
+      }
+      document.getElementById('resStars').textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+      document.getElementById('resTitle').textContent =
+        stars === 3 ? 'สุดยอดมาก! พิมพ์สัมผัสคล่องและแม่นยำระดับดีเยี่ยม' :
+        stars === 2 ? 'เก่งมาก! ฝึกอีกนิดจะได้ 3 ดาวแน่นอน' :
+        'ผ่านด่านแล้ว! ลองฝึกซ้ำเพื่อเพิ่มความแม่นยำนะ';
+      document.getElementById('resDetail').textContent =
+        `ความเร็ว ${wpm} คำ/นาที • ความแม่นยำ ${acc}% • พิมพ์ผิด ${errors} ครั้ง`;
+      document.getElementById('resultBanner').classList.add('show');
+    }
+
+    function handleTypedChar(typed) {
+      if (finished || !typed) return;
+      const ch = Array.from(typed)[0];
+      if (!ch) return;
+
+      // Detect English letter when expecting Thai
+      const expected = targetChars[cursor];
+      const isExpectedThai = /[\u0E00-\u0E7F]/.test(expected);
+      const isTypedEng = /^[A-Za-z]$/.test(ch);
+      if (isExpectedThai && isTypedEng) {
+        document.getElementById('langWarn').classList.add('show');
+        playTone(false);
+        return;
+      }
+      document.getElementById('langWarn').classList.remove('show');
+
+      if (!startTime) {
+        startTime = Date.now();
+        timerId = setInterval(updateStats, 500);
+      }
+
+      totalPresses++;
+      const expectedKeyInfo = charKeyMap.get(expected);
+
+      if (ch === expected) {
+        cursor++;
+        playTone(true);
+        flashKey(expectedKeyInfo?.el, true);
+        renderPrompt(false);
+        updateStats();
+        highlightNextKey();
+        if (cursor >= targetChars.length) completeLesson();
+      } else {
+        errors++;
+        playTone(false);
+        flashKey(charKeyMap.get(ch)?.el || expectedKeyInfo?.el, false);
+        renderPrompt(true);
+        updateStats();
+      }
+    }
+
+    function focusTyping() {
+      const inp = document.getElementById('typingInput');
+      inp.value = '';
+      inp.focus();
+      document.getElementById('stageCard').classList.add('focused');
+    }
+
+    const typingInput = document.getElementById('typingInput');
+    typingInput.addEventListener('input', (e) => {
+      const val = e.target.value;
+      e.target.value = '';
+      for (const c of Array.from(val)) handleTypedChar(c);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      const activeTag = document.activeElement?.tagName;
+      if (activeTag === 'TEXTAREA' || document.activeElement?.id === 'studentName') return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        startLesson(customMode ? document.getElementById('customText').value : LESSONS[currentLessonIdx].text);
+        return;
+      }
+      if (document.activeElement !== typingInput && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        focusTyping();
+      }
+    });
+
+    document.getElementById('promptBox').addEventListener('click', focusTyping);
+    document.getElementById('btnRestart').addEventListener('click', () =>
+      startLesson(customMode ? document.getElementById('customText').value : LESSONS[currentLessonIdx].text)
+    );
+    document.getElementById('btnRetry').addEventListener('click', () =>
+      startLesson(customMode ? document.getElementById('customText').value : LESSONS[currentLessonIdx].text)
+    );
+    document.getElementById('btnNextLesson').addEventListener('click', () => {
+      customMode = false;
+      currentLessonIdx = (currentLessonIdx + 1) % LESSONS.length;
+      startLesson(LESSONS[currentLessonIdx].text);
+    });
+    document.getElementById('btnSound').addEventListener('click', (e) => {
+      soundOn = !soundOn;
+      e.target.textContent = soundOn ? '🔊 เสียง: เปิด' : '🔇 เสียง: ปิด';
+      focusTyping();
+    });
+    document.getElementById('btnCustom').addEventListener('click', () => {
+      document.getElementById('customBox').classList.toggle('show');
+    });
+    document.getElementById('btnCloseCustom').addEventListener('click', () => {
+      document.getElementById('customBox').classList.remove('show');
+      focusTyping();
+    });
+    document.getElementById('btnApplyCustom').addEventListener('click', () => {
+      const txt = document.getElementById('customText').value.trim();
+      if (!txt) return;
+      customMode = true;
+      document.getElementById('customBox').classList.remove('show');
+      startLesson(txt);
+    });
+
+    function prepareAndPrint() {
+      const name = document.getElementById('studentName').value.trim() || '...........................................................';
+      document.getElementById('pName').textContent = name;
+      document.getElementById('pDate').textContent = new Date().toLocaleDateString('th-TH', { dateStyle: 'long' });
+      const best = loadBest();
+      const tbody = document.getElementById('pTableBody');
+      tbody.innerHTML = LESSONS.map((l) => {
+        const b = best[l.id];
+        return `<tr>
+          <td>${l.title}</td>
+          <td style="text-align:center;">${b ? b.wpm : '-'}</td>
+          <td style="text-align:center;">${b ? b.acc + '%' : '-'}</td>
+          <td style="text-align:center;">${b ? (b.stars === 3 ? 'ดีเยี่ยม (3 ดาว)' : b.stars === 2 ? 'ดี (2 ดาว)' : 'ผ่านเกณฑ์ (1 ดาว)') : 'ยังไม่ฝึก'}</td>
+        </tr>`;
+      }).join('');
+      const q1Res = best._quiz1;
+      const q2Res = best._quiz2;
+      document.getElementById('pQuizBody').innerHTML = `
+        <tr>
+          <td>แบบทดสอบชุดที่ 1 : ความรู้แป้นพิมพ์ภาษาไทย &amp; โปรแกรมประมวลผลคำ (10 ข้อ)</td>
+          <td style="text-align:center;">${q1Res ? `${q1Res.score} / 10 คะแนน` : 'ยังไม่สอบ'}</td>
+          <td style="text-align:center;">${q1Res ? (q1Res.score >= 8 ? 'ผ่านเกณฑ์ (ดีเยี่ยม)' : q1Res.score >= 6 ? 'ผ่านเกณฑ์' : 'ควรทบทวน') : '-'}</td>
+        </tr>
+        <tr>
+          <td>แบบทดสอบชุดที่ 2 : สอบภาคปฏิบัติจับเวลาพิมพ์เอกสาร 60 วินาที</td>
+          <td style="text-align:center;">${q2Res ? `${q2Res.wpm} คำ/นาที (แม่นยำ ${q2Res.acc}%)` : 'ยังไม่สอบ'}</td>
+          <td style="text-align:center;">${q2Res ? q2Res.grade : '-'}</td>
+        </tr>
+      `;
+      window.print();
+    }
+    document.getElementById('btnPrint').addEventListener('click', prepareAndPrint);
+    document.getElementById('btnPrintResult').addEventListener('click', prepareAndPrint);
+    document.getElementById('btnPrintT2').addEventListener('click', prepareAndPrint);
+
+    // ===== MODE TABS =====
+    document.querySelectorAll('.mode-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-tab');
+        document.querySelectorAll('.mode-tab').forEach((t) => t.classList.remove('active'));
+        document.querySelectorAll('.view-panel').forEach((p) => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById('panel-' + target).classList.add('active');
+        if (target === 'practice') focusTyping();
+      });
+    });
+
+    // ===== QUIZ 1 : 10 LENGTH-BALANCED QUESTIONS (THAI TYPING + MS WORD) =====
+    const QUIZ1_BANK = [
+      {
+        q: 'แป้นเหย้า (Home Row) สำหรับวางนิ้วมือซ้ายทั้ง 4 นิ้ว (ก้อย นาง กลาง ชี้) คือชุดอักษรใด?',
+        opts: [
+          'แป้น ฟ ห ก ด โดยให้นิ้วชี้ซ้ายสัมผัสปุ่มนูนที่แป้น ด',
+          'แป้น ่ า ส ว โดยให้นิ้วชี้ซ้ายสัมผัสปุ่มนูนที่แป้น ว',
+          'แป้น ผ ป แ อ โดยให้นิ้วชี้ซ้ายสัมผัสปุ่มนูนที่แป้น อ',
+          'แป้น ๆ ไ ำ พ โดยให้นิ้วชี้ซ้ายสัมผัสปุ่มนูนที่แป้น พ'
+        ],
+        ans: 0,
+        exp: 'มือซ้ายวางบนแป้น ฟ ห ก ด โดยนิ้วชี้ซ้ายวางที่แป้น ด (F) ที่มีปุ่มนูน'
+      },
+      {
+        q: 'แป้นเหย้า (Home Row) สำหรับวางนิ้วมือขวาทั้ง 4 นิ้ว (ชี้ กลาง นาง ก้อย) คือชุดอักษรใด?',
+        opts: [
+          'แป้น ฟ ห ก ด โดยให้นิ้วชี้ขวาสัมผัสปุ่มนูนที่แป้น ฟ',
+          'แป้น ่ า ส ว โดยให้นิ้วชี้ขวาสัมผัสปุ่มนูนที่แป้น ่',
+          'แป้น ะ ั ี ร โดยให้นิ้วชี้ขวาสัมผัสปุ่มนูนที่แป้น ร',
+          'แป้น ิ ื ท ม โดยให้นิ้วชี้ขวาสัมผัสปุ่มนูนที่แป้น ม'
+        ],
+        ans: 1,
+        exp: 'มือขวาวางบนแป้น ่ า ส ว โดยนิ้วชี้ขวาวางที่แป้น ่ (J) ที่มีปุ่มนูน'
+      },
+      {
+        q: 'หากต้องการพิมพ์ตัวอักษรภาษาไทยที่อยู่มุมขวาบนของปุ่ม (เช่น ศ ษ สระอู) ต้องกดปุ่มใดร่วมด้วย?',
+        opts: [
+          'กดปุ่ม Shift ค้างไว้ด้วยนิ้วก้อยมือตรงข้ามแล้วกดปุ่มอักษรนั้น',
+          'กดปุ่ม Spacebar ค้างไว้ด้วยนิ้วหัวแม่มือแล้วกดปุ่มอักษรนั้น',
+          'กดปุ่ม Backspace ค้างไว้ด้วยนิ้วก้อยขวาแล้วกดปุ่มอักษรนั้น',
+          'กดปุ่ม Escape ค้างไว้ด้วยนิ้วก้อยซ้ายแล้วกดปุ่มอักษรนั้น'
+        ],
+        ans: 0,
+        exp: 'ใช้ปุ่ม Shift ของมือฝั่งตรงข้ามเพื่อพิมพ์อักษรแถวบนบนแป้นเกษมณี'
+      },
+      {
+        q: 'นิ้วใดที่ถูกต้องตามหลักการพิมพ์สัมผัสสำหรับการกดปุ่มเว้นวรรค (Spacebar)?',
+        opts: [
+          'ใช้นิ้วชี้มือซ้ายเลื่อนลงจากแป้นเหย้ามากดปุ่มเว้นวรรคทุกครั้ง',
+          'ใช้นิ้วก้อยมือขวาเอื้อมลงมากดด้านข้างของปุ่มเว้นวรรคทุกครั้ง',
+          'ใช้นิ้วหัวแม่มือวางพักเหนือปุ่มเว้นวรรคแล้วกดเมื่อต้องการเว้นวรรค',
+          'ใช้นิ้วกลางมือขวากดตรงกลางปุ่มเว้นวรรคสลับกับนิ้วนางข้างซ้าย'
+        ],
+        ans: 2,
+        exp: 'การพิมพ์สัมผัสใช้นิ้วหัวแม่มือในการกด Spacebar เพื่อให้นิ้วอื่นอยู่บนแป้นเหย้า'
+      },
+      {
+        q: 'คีย์ลัดใดในโปรแกรมประมวลผลคำ (MS Word) ที่ใช้บันทึกไฟล์เอกสารได้รวดเร็วที่สุด?',
+        opts: [
+          'กดปุ่ม Ctrl + S เพื่อบันทึกความเปลี่ยนแปลงลงในไฟล์เอกสารทันที',
+          'กดปุ่ม Ctrl + P เพื่อเปิดหน้าต่างสั่งพิมพ์เอกสารออกทางกระดาษ',
+          'กดปุ่ม Ctrl + X เพื่อตัดข้อความที่คลุมดำไปเก็บในคลิปบอร์ด',
+          'กดปุ่ม Ctrl + A เพื่อเลือกข้อความทั้งหมดในเอกสารพร้อมกัน'
+        ],
+        ans: 0,
+        exp: 'Ctrl + S (Save) ใช้บันทึกงานเป็นระยะเพื่อป้องกันข้อมูลสูญหาย'
+      },
+      {
+        q: 'หากเผลอลบย่อหน้าสำคัญในโปรแกรม MS Word ผิดพลาด ควรกดคีย์ลัดใดเพื่อย้อนกลับทันที?',
+        opts: [
+          'กดปุ่ม Ctrl + Z (Undo) เพื่อยกเลิกคำสั่งล่าสุดที่เพิ่งทำไป',
+          'กดปุ่ม Ctrl + B (Bold) เพื่อเปลี่ยนข้อความที่เลือกเป็นตัวหนา',
+          'กดปุ่ม Ctrl + U (Underline) เพื่อขีดเส้นใต้ข้อความสำคัญ',
+          'กดปุ่ม Ctrl + E (Center) เพื่อจัดย่อหน้าให้อยู่กึ่งกลางหน้ากระดาษ'
+        ],
+        ans: 0,
+        exp: 'Ctrl + Z (Undo) ใช้ย้อนกลับการแก้ไขล่าสุดทันที'
+      },
+      {
+        q: 'มาตรฐานฟอนต์และขนาดตัวอักษรเนื้อหาหลักสำหรับเอกสารราชการ/สถานศึกษาไทยใน MS Word คือข้อใด?',
+        opts: [
+          'ฟอนต์ TH SarabunPSK ขนาดเนื้อหาหลัก 16 พอยต์ อ่านชัดเจนเป็นมาตรฐาน',
+          'ฟอนต์ Comic Sans MS ขนาดเนื้อหาหลัก 10 พอยต์ สีสันสดใส',
+          'ฟอนต์ Angsana New ขนาดเนื้อหาหลัก 9 พอยต์ ตัวเอียงทั้งหมด',
+          'ฟอนต์ Times New Roman ขนาดเนื้อหาหลัก 28 พอยต์ ขีดเส้นใต้ทุกบรรทัด'
+        ],
+        ans: 0,
+        exp: 'เอกสารราชการและสถานศึกษาไทยใช้ฟอนต์ TH SarabunPSK ขนาด 16 pt เป็นมาตรฐาน'
+      },
+      {
+        q: 'หากต้องการสร้างตารางสรุปข้อมูลในโปรแกรม Microsoft Word ต้องคลิกที่เมนูใด?',
+        opts: [
+          'เมนู แทรก (Insert) แล้วเลือกคำสั่ง ตาราง (Table) ตามจำนวนแถวและคอลัมน์',
+          'เมนู มุมมอง (View) แล้วเลือกคำสั่ง ย่อขยายหน้ากระดาษเป็นสองหน้าคู่',
+          'เมนู ตรวจทาน (Review) แล้วเลือกคำสั่ง นับจำนวนคำในเอกสารทั้งหมด',
+          'เมนู การส่งจดหมาย (Mailings) แล้วเลือกคำสั่ง พิมพ์ซองจดหมายอัตโนมัติ'
+        ],
+        ans: 0,
+        exp: 'สร้างตารางผ่านเมนู แทรก (Insert) → ตาราง (Table)'
+      },
+      {
+        q: 'คีย์ลัดชุดใดใช้สำหรับ คัดลอก (Copy) และ วาง (Paste) ข้อความในโปรแกรมประมวลผลคำ?',
+        opts: [
+          'กด Ctrl + C เพื่อคัดลอกข้อความ และกด Ctrl + V เพื่อวางข้อความ',
+          'กด Ctrl + F เพื่อคัดลอกข้อความ และกด Ctrl + H เพื่อวางข้อความ',
+          'กด Ctrl + N เพื่อคัดลอกข้อความ และกด Ctrl + O เพื่อวางข้อความ',
+          'กด Ctrl + L เพื่อคัดลอกข้อความ และกด Ctrl + R เพื่อวางข้อความ'
+        ],
+        ans: 0,
+        exp: 'Ctrl + C = Copy (คัดลอก) และ Ctrl + V = Paste (วาง)'
+      },
+      {
+        q: 'เหตุใดเมื่อจัดทำรายงานใน MS Word เสร็จแล้ว จึงนิยมบันทึกสำเนาเป็นไฟล์ PDF ก่อนส่งงาน?',
+        opts: [
+          'ช่วยล็อกรูปแบบฟอนต์ ระยะขอบ และตำแหน่งรูปภาพไม่ให้เพี้ยนบนเครื่องอื่น',
+          'ช่วยลบคำผิดภาษาไทยทุกคำออกจากหน้ากระดาษให้อัตโนมัติโดยไม่ต้องตรวจ',
+          'ช่วยเพิ่มขนาดไฟล์เอกสารให้ใหญ่ขึ้นหลายเท่าเพื่อให้ดูมีเนื้อหามากขึ้น',
+          'ช่วยให้ผู้รับไฟล์สามารถเปลี่ยนธีมสีของโปรแกรมคอมพิวเตอร์ได้อัตโนมัติ'
+        ],
+        ans: 0,
+        exp: 'PDF คงการจัดหน้าและฟอนต์ให้เหมือนต้นฉบับทุกเครื่องและทุกอุปกรณ์'
+      }
+    ];
+
+    let q1Order = [];
+    let q1Submitted = false;
+
+    function shuffleArr(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function renderQuiz1() {
+      q1Submitted = false;
+      q1Order = QUIZ1_BANK.map((item) => shuffleArr(item.opts.map((_, idx) => idx)));
+      const cont = document.getElementById('quiz1Container');
+      document.getElementById('q1Badge').textContent = '';
+      document.getElementById('q1Status').textContent = 'ตอบให้ครบทั้ง 10 ข้อแล้วกดส่งคำตอบ';
+      cont.innerHTML = QUIZ1_BANK.map((item, qi) => {
+        const letters = ['ก', 'ข', 'ค', 'ง'];
+        const optsHtml = q1Order[qi].map((origIdx, di) => `
+          <label class="q-opt" id="q1_${qi}_${origIdx}">
+            <input type="radio" name="q1_${qi}" value="${origIdx}" />
+            <span><strong>${letters[di]}.</strong> ${item.opts[origIdx]}</span>
+          </label>
+        `).join('');
+        return `<div class="q-item">
+          <div class="q-title">ข้อ ${qi + 1}. ${item.q}</div>
+          ${optsHtml}
+          <div class="q-exp" id="q1_exp_${qi}" style="display:none;"></div>
+        </div>`;
+      }).join('');
+    }
+
+    document.getElementById('btnSubmitQ1').addEventListener('click', () => {
+      if (q1Submitted) return;
+      let answered = 0;
+      let score = 0;
+      QUIZ1_BANK.forEach((item, qi) => {
+        const sel = document.querySelector(`input[name="q1_${qi}"]:checked`);
+        if (sel) answered++;
+      });
+      if (answered < QUIZ1_BANK.length) {
+        alert(`ยังตอบไม่ครบ! ตอบไปแล้ว ${answered}/${QUIZ1_BANK.length} ข้อ กรุณาตอบให้ครบก่อนส่ง`);
+        return;
+      }
+      q1Submitted = true;
+      QUIZ1_BANK.forEach((item, qi) => {
+        const sel = document.querySelector(`input[name="q1_${qi}"]:checked`);
+        const val = Number(sel.value);
+        const correctEl = document.getElementById(`q1_${qi}_${item.ans}`);
+        if (correctEl) correctEl.classList.add('opt-correct');
+        if (val === item.ans) {
+          score++;
+        } else {
+          const wrongEl = document.getElementById(`q1_${qi}_${val}`);
+          if (wrongEl) wrongEl.classList.add('opt-wrong');
+        }
+        const expEl = document.getElementById(`q1_exp_${qi}`);
+        expEl.style.display = 'block';
+        expEl.innerHTML = `<strong>เฉลย:</strong> ${item.exp}`;
+      });
+      const pass = score >= 8;
+      document.getElementById('q1Badge').textContent = `ได้ ${score}/10 คะแนน (${pass ? 'ผ่านเกณฑ์ดีเยี่ยม' : score >= 6 ? 'ผ่านเกณฑ์' : 'ควรทบทวน'})`;
+      document.getElementById('q1Status').textContent = `ตรวจคำตอบเรียบร้อย! บันทึกผลลงใบรายงาน A4 แล้ว`;
+      const best = loadBest();
+      if (!best._quiz1 || score > best._quiz1.score) {
+        best._quiz1 = { score };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(best));
+      }
+      playTone(pass);
+    });
+    document.getElementById('btnResetQ1').addEventListener('click', renderQuiz1);
+
+    // ===== QUIZ 2 : 60-SECOND TIMED PRACTICAL WORD PROCESSING TYPING EXAM =====
+    const T2_TEXT = 'โรงเรียนแม่ต๋ำตาดควันวิทยาคม ขอแจ้งกำหนดการฝึกทักษะการใช้งานโปรแกรมประมวลผลคำสำหรับนักเรียนระดับชั้นมัธยมศึกษา เพื่อพัฒนาความคล่องแคล่วในการพิมพ์สัมผัสภาษาไทย การจัดรูปแบบเอกสารราชการด้วยฟอนต์มาตรฐาน และการบันทึกไฟล์งานอย่างถูกต้องปลอดภัย';
+    let t2Remaining = 60;
+    let t2Timer = null;
+    let t2Running = false;
+    let t2Done = false;
+
+    function renderT2Prompt() {
+      const typed = Array.from(document.getElementById('t2Input').value);
+      const ref = Array.from(T2_TEXT);
+      let html = '';
+      let correct = 0;
+      for (let i = 0; i < ref.length; i++) {
+        if (i < typed.length) {
+          if (typed[i] === ref[i]) {
+            correct++;
+            html += `<span class="ch-done">${ref[i]}</span>`;
+          } else {
+            html += `<span class="ch-err">${ref[i]}</span>`;
+          }
+        } else if (i === typed.length) {
+          html += `<span class="ch-cur">${ref[i]}</span>`;
+        } else {
+          html += `<span class="ch-todo">${ref[i]}</span>`;
+        }
+      }
+      document.getElementById('t2Prompt').innerHTML = html;
+      const elapsed = Math.max(1, 60 - t2Remaining);
+      const wpm = Math.round((correct / 5) / (elapsed / 60));
+      const acc = typed.length > 0 ? Math.round((correct / typed.length) * 100) : 100;
+      document.getElementById('t2Wpm').innerHTML = `${wpm} <span class="stat-unit">คำ/นาที</span>`;
+      document.getElementById('t2Acc').innerHTML = `${acc} <span class="stat-unit">%</span>`;
+      document.getElementById('t2Correct').innerHTML = `${correct} <span class="stat-unit">ตัวอักษร</span>`;
+      return { wpm, acc, correct, typedLen: typed.length };
+    }
+
+    function finishT2() {
+      if (t2Done) return;
+      t2Done = true;
+      t2Running = false;
+      clearInterval(t2Timer);
+      document.getElementById('t2Input').disabled = true;
+      const { wpm, acc } = renderT2Prompt();
+      const grade =
+        wpm >= 25 && acc >= 92 ? 'ดีเยี่ยม (3 ดาว)' :
+        wpm >= 15 && acc >= 85 ? 'ดี / ผ่านเกณฑ์' : 'ควรฝึกเพิ่มเติม';
+      document.getElementById('t2Grade').textContent = grade;
+      const best = loadBest();
+      if (!best._quiz2 || wpm > best._quiz2.wpm) {
+        best._quiz2 = { wpm, acc, grade };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(best));
+      }
+      playTone(wpm >= 15 && acc >= 85);
+    }
+
+    function resetT2() {
+      clearInterval(t2Timer);
+      t2Remaining = 60;
+      t2Running = false;
+      t2Done = false;
+      const inp = document.getElementById('t2Input');
+      inp.disabled = false;
+      inp.value = '';
+      document.getElementById('t2Clock').textContent = '60 วิ';
+      document.getElementById('t2Grade').textContent = 'รอเริ่มสอบ';
+      renderT2Prompt();
+    }
+
+    document.getElementById('t2Input').addEventListener('input', () => {
+      if (t2Done) return;
+      if (!t2Running) {
+        t2Running = true;
+        t2Timer = setInterval(() => {
+          t2Remaining--;
+          document.getElementById('t2Clock').textContent = `${t2Remaining} วิ`;
+          renderT2Prompt();
+          if (t2Remaining <= 0) finishT2();
+        }, 1000);
+      }
+      const res = renderT2Prompt();
+      if (res.typedLen >= Array.from(T2_TEXT).length) finishT2();
+    });
+    document.getElementById('btnFinishT2').addEventListener('click', finishT2);
+    document.getElementById('btnResetT2').addEventListener('click', resetT2);
+
+    buildKeyboard();
+    startLesson(LESSONS[0].text);
+    renderQuiz1();
+    resetT2();
+  </script>
+</body>
+</html>
